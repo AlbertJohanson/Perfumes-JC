@@ -1,0 +1,206 @@
+{%- doc -%}
+  Renders a full-width add-to-cart button inside a product card.
+
+  Products with a single variant are added straight to the cart through the shared
+  product form (the same contract quick add uses). Products that need a variant
+  choice or a selling plan link to the product page instead. Placeholder cards
+  render a disabled button so the card layout stays representative.
+
+  @example
+  {% content_for 'block', type: '_product-card-add-to-cart', id: 'add-to-cart', closest.product: product %}
+{%- enddoc -%}
+
+{% liquid
+  assign product = closest.product
+  assign variant = product.selected_or_first_available_variant
+
+  assign is_placeholder = false
+  if product == blank or product.id == blank
+    assign is_placeholder = true
+  endif
+
+  assign requires_choice = false
+  if product.variants_count > 1 or product.requires_selling_plan or product.selling_plan_groups.size > 0
+    assign requires_choice = true
+  endif
+
+  assign style_modifier = ''
+  if block.settings.style_class == 'button-secondary'
+    assign style_modifier = 'button-secondary'
+  endif
+  assign submit_button_class = style_modifier | append: ' product-card-add-to-cart__button add-to-cart-button'
+
+  assign product_form_id = 'ProductCardAddToCart-' | append: section.id | append: '-' | append: block.id | append: '-' | append: product.id
+
+  if variant.available
+    assign add_to_cart_text = 'actions.add_to_cart' | t
+  else
+    assign add_to_cart_text = 'products.product.sold_out' | t
+  endif
+%}
+
+{% render 'add-to-cart-button-styles' %}
+
+<div
+  class="product-card-add-to-cart spacing-style"
+  style="{% render 'spacing-style', settings: block.settings %}"
+  {{ block.shopify_attributes }}
+>
+  {%- if is_placeholder -%}
+    <button
+      type="button"
+      class="button {{ style_modifier }} product-card-add-to-cart__button"
+      disabled
+    >
+      {{- 'actions.add_to_cart' | t -}}
+    </button>
+  {%- elsif requires_choice -%}
+    <a
+      href="{{ product.url }}"
+      class="button {{ style_modifier }} product-card-add-to-cart__button"
+    >
+      {{- 'actions.choose' | t -}}
+    </a>
+  {%- else -%}
+    <product-form-component
+      class="product-card-add-to-cart__form"
+      data-section-id="{{ section.id }}"
+      data-product-id="{{ product.id }}"
+      on:submit="/handleSubmit"
+    >
+      <div
+        class="visually-hidden"
+        aria-live="assertive"
+        role="status"
+        aria-atomic="true"
+        ref="liveRegion"
+      ></div>
+      {%- form 'product', product, id: product_form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+        <input
+          type="hidden"
+          name="id"
+          ref="variantId"
+          value="{{ variant.id }}"
+          {% unless variant.available %}
+            disabled
+          {% endunless %}
+        >
+        <input
+          type="hidden"
+          name="quantity"
+          value="{{ variant.quantity_rule.min | default: 1 }}"
+        >
+        {% render 'add-to-cart-button',
+          add_to_cart_text: add_to_cart_text,
+          class: submit_button_class,
+          can_add_to_cart: variant.available,
+          show_icon: false,
+          product: product
+        %}
+      {%- endform -%}
+    </product-form-component>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .product-card-add-to-cart {
+    inline-size: 100%;
+    min-width: 0;
+  }
+
+  .product-card-add-to-cart :is(.product-card-add-to-cart__form, add-to-cart-component) {
+    display: block;
+  }
+
+  .product-card-add-to-cart .product-card-add-to-cart__button {
+    inline-size: 100%;
+    min-block-size: var(--minimum-touch-target);
+    justify-content: center;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* Two-column mobile grids leave little room, so the label tightens to stay on one line. */
+  @media screen and (max-width: 749px) {
+    .product-card-add-to-cart .product-card-add-to-cart__button.button {
+      padding-inline: var(--padding-xs);
+      font-size: var(--font-size--3xs);
+      letter-spacing: 0.03em;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.add_to_cart",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "style_class",
+      "label": "t:settings.button_style",
+      "options": [
+        {
+          "value": "button",
+          "label": "t:options.button_primary"
+        },
+        {
+          "value": "button-secondary",
+          "label": "t:options.button_secondary"
+        }
+      ],
+      "default": "button"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.add_to_cart",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

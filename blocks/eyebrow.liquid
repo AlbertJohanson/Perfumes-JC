@@ -1,0 +1,81 @@
+{%- doc -%}
+  Renders a short, widely tracked uppercase label that introduces a heading,
+  with an optional decorative line before the text. Renders nothing when the
+  text is blank.
+
+  @example
+  {% content_for 'block', type: 'eyebrow', id: 'eyebrow' %}
+{%- enddoc -%}
+
+{%- if block.settings.text != blank -%}
+  <p
+    class="eyebrow{% if block.settings.show_divider %} eyebrow--with-line{% endif %}"
+    {% if block.settings.color != blank %}
+      style="--eyebrow-color: {{ block.settings.color }};"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {{- block.settings.text | escape -}}
+  </p>
+{%- endif -%}
+
+{% stylesheet %}
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    min-width: 0;
+    max-inline-size: 100%;
+    margin: 0;
+    color: var(--eyebrow-color, currentcolor);
+    font-family: var(--font-subheading--family);
+    font-style: var(--font-subheading--style);
+    font-weight: var(--font-subheading--weight);
+    font-size: var(--font-size--2xs);
+    line-height: var(--line-height--body-normal);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .eyebrow--with-line::before {
+    content: '';
+    flex: none;
+    inline-size: 2.125rem;
+    block-size: 1px;
+    background-color: currentcolor;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.eyebrow",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:settings.text",
+      "default": "t:text_defaults.bestsellers"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "t:settings.color",
+      "default": "{{ settings.color_palette.color1 }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "label": "t:settings.divider",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.eyebrow",
+      "category": "t:categories.basic"
+    }
+  ]
+}
+{% endschema %}

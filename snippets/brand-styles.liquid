@@ -1,0 +1,120 @@
+{%- doc -%}
+  Brand layer for the JC Perfumes look: global polish that theme settings can't
+  express on their own. Covers the brand container width, compact button labels,
+  the primary button sheen and hover lift, the circular logo medallion, the header
+  menu underline, and product card elevation.
+
+  Rendered from the layout because these rules style shared surfaces on every
+  template. Colors come from theme settings (palette accent and page colors), and
+  the logo medallion only applies to square logos, so merchant choices keep working.
+
+  @example
+  {% render 'brand-styles' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign brand_accent = settings.color_palette.color1
+  if brand_accent == blank
+    assign brand_accent = settings.page_text_color
+  endif
+
+  assign has_square_logo = false
+  if settings.logo != blank and settings.logo.aspect_ratio == 1
+    assign has_square_logo = true
+  endif
+-%}
+
+{% style %}
+  :root {
+    --color-brand-accent: {{ brand_accent }};
+    --color-brand-accent-rgb: {{ brand_accent.rgb }};
+  }
+
+  {% if has_square_logo %}
+    .header-logo__image,
+    .logo-block__image {
+      border: 1px solid rgb(var(--color-brand-accent-rgb) / var(--opacity-40));
+      border-radius: var(--style-border-radius-50);
+      box-shadow: 0 5px 18px rgb(var(--palette-darkest-rgb) / var(--opacity-10));
+    }
+  {% endif %}
+{% endstyle %}
+
+{% stylesheet %}
+  /* Brand container: the "Narrow" page width matches the 1180px brand layout. */
+  .page-width-narrow {
+    --narrow-page-width: 73.75rem;
+  }
+
+  /* "Fill" height groups stretch to the row height in horizontal layouts, as they do in vertical ones. */
+  .layout-panel-flex--row > .group-block--height-fill {
+    align-self: stretch;
+    height: auto;
+  }
+
+  /* Buttons: compact, bold, tracked labels. Text case and colors stay in theme settings. */
+  :is(.button, .button-secondary, .button-custom):not(.button-unstyled) {
+    font-size: var(--font-size--xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  /* Primary buttons: a soft metallic sheen over the button color chosen in theme settings. */
+  .button:not(.button-secondary, .button-unstyled, .button-custom) {
+    background-image: linear-gradient(
+      135deg,
+      rgb(var(--palette-lightest-rgb) / var(--opacity-20)),
+      rgb(var(--palette-darkest-rgb) / var(--opacity-10))
+    );
+  }
+
+  @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :is(.button, .button-secondary, .button-custom):not(.button-unstyled) {
+      transition-property: color, background-color, box-shadow, scale, translate;
+      transition-duration: var(--hover-transition-duration);
+      transition-timing-function: var(--hover-transition-timing);
+    }
+
+    :is(.button, .button-secondary, .button-custom):not(.button-unstyled, :disabled, [aria-disabled='true']):hover {
+      translate: 0 -2px;
+      box-shadow: inset 0 0 0 var(--button-border-width) var(--button-border-color),
+        0 10px 24px rgb(var(--palette-darkest-rgb) / var(--opacity-15));
+    }
+  }
+
+  /* Header menu: thin accent underline on hover, focus, and the current page. */
+  .menu-list__link-title {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.6em;
+    transition: text-decoration-color var(--hover-transition-duration) var(--hover-transition-timing);
+  }
+
+  .menu-list__link:is(:hover, :focus-visible) .menu-list__link-title,
+  .menu-list__link--active .menu-list__link-title {
+    text-decoration-color: var(--color-brand-accent);
+  }
+
+  /* Product cards: tinted media well and soft elevation on hover. */
+  .product-card .card-gallery {
+    background-color: rgb(var(--color-foreground-rgb) / var(--opacity-5));
+  }
+
+  .product-card__content {
+    transition: box-shadow var(--hover-transition-duration) var(--hover-transition-timing);
+  }
+
+  @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .product-card:hover .product-card__content {
+      box-shadow: 0 18px 50px rgb(var(--palette-darkest-rgb) / var(--opacity-15));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-list__link-title,
+    .product-card__content {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
