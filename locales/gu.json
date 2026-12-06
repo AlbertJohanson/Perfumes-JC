@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "pause_animations": "એનિમેશન થોભાવો",
     "account": "એકાઉન્ટ",
     "active_filters": "સક્રિય ફિલ્ટર્સ:",
     "cart": "કાર્ટ",

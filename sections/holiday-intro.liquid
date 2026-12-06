@@ -1,0 +1,381 @@
+{% comment %}
+  Section contract.
+  Page-load holiday greeting: a full-screen night scene where Santa hands out perfume gifts,
+  played once per browser session as a manual popover in the top layer. It is decorative
+  (hidden from assistive technology), never plays for visitors who prefer reduced motion,
+  ends on its own within five seconds, and closes early on any click, key, scroll, or touch.
+  It renders no in-flow content. In the theme editor it plays only when the section is selected.
+  @example
+  <!-- Add "Holiday intro" as the first section of the home page and edit the greeting text -->
+{% endcomment %}
+
+<script
+  src="{{ 'holiday.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+{%- liquid
+  assign intro_id = 'HolidayIntro-' | append: section.id
+  assign gift_variants = 'noir,box,gold,rose' | split: ','
+-%}
+
+<holiday-intro-component
+  id="{{ intro_id }}"
+  class="holiday-intro"
+  popover="manual"
+  aria-hidden="true"
+  data-section-id="{{ section.id }}"
+>
+  <div class="holiday-intro__sky">
+    {%- for star in (1..16) -%}
+      {%- liquid
+        # Deterministic spread across the upper part of the screen.
+        assign star_x = star | times: 41 | plus: 7 | modulo: 100
+        assign star_y = star | times: 23 | plus: 5 | modulo: 62
+        assign star_size = star | times: 5 | modulo: 9 | plus: 6
+        assign star_delay = star | times: 3 | modulo: 10
+      -%}
+      <span
+        class="holiday-intro__star"
+        style="--star-x: {{ star_x }}%; --star-y: {{ star_y }}%; --star-size: {{ star_size }}px; --star-delay: -0.{{ star_delay }}s;"
+      ></span>
+    {%- endfor -%}
+  </div>
+
+  {% render 'holiday-snow', count: 44, class: 'holiday-intro__snow' %}
+
+  <div class="holiday-intro__stage">
+    {%- if section.settings.heading != blank -%}
+      <p class="holiday-intro__heading">{{ section.settings.heading | escape }}</p>
+    {%- endif -%}
+
+    <div class="holiday-intro__scene">
+      <div class="holiday-intro__santa">
+        {% render 'holiday-santa', uid: section.id %}
+      </div>
+      {%- for variant in gift_variants -%}
+        <span class="holiday-intro__gift holiday-intro__gift--{{ forloop.index }}">
+          <span class="holiday-intro__gift-art">
+            {% render 'holiday-gift', uid: section.id, variant: variant %}
+          </span>
+        </span>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.text != blank -%}
+      <p class="holiday-intro__text">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  <span class="holiday-intro__close">
+    {{- 'actions.close' | t -}}
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+  </span>
+</holiday-intro-component>
+
+{%- unless request.design_mode -%}
+  <script>
+    // Opens the greeting while the page parses, so it never appears after the page has shown.
+    (function () {
+      var intro = document.getElementById({{ intro_id | json }});
+      if (!intro || typeof intro.showPopover !== 'function') return;
+
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (window.sessionStorage.getItem('holiday-intro-played')) return;
+        window.sessionStorage.setItem('holiday-intro-played', 'true');
+      } catch (error) {
+        return;
+      }
+
+      intro.showPopover();
+    })();
+  </script>
+{%- endunless -%}
+
+{% stylesheet %}
+  .holiday-intro {
+    --holiday-snow-rgb: 255 250 240;
+    --holiday-intro-text: #fff8ec;
+  }
+
+  /* Display rules apply only while open, so the closed popover stays hidden by the browser. */
+  .holiday-intro:popover-open {
+    position: fixed;
+    inset: 0;
+    z-index: var(--layer-temporary);
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    color: var(--holiday-intro-text);
+    background:
+      radial-gradient(60% 46% at 50% 62%, rgb(var(--color-brand-accent-rgb, 201 154 61) / var(--opacity-25)), transparent 72%),
+      radial-gradient(130% 95% at 50% 110%, #1b3a2a 0%, #0b120f 55%, #050505 100%);
+    cursor: pointer;
+    animation: holiday-intro-exit 0.6s var(--animation-timing-fade-out) 4.2s forwards;
+  }
+
+  .holiday-intro[data-leaving='true'] {
+    animation: holiday-intro-leave 0.4s var(--animation-timing-fade-out) forwards;
+  }
+
+  .holiday-intro__sky,
+  .holiday-intro__snow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .holiday-intro__star {
+    position: absolute;
+    inset-block-start: var(--star-y);
+    inset-inline-start: var(--star-x);
+    inline-size: var(--star-size);
+    aspect-ratio: 1;
+    background: #ffe9a8;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: holiday-intro-twinkle 1.2s ease-in-out var(--star-delay) infinite alternate;
+  }
+
+  .holiday-intro__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap-md);
+    padding: var(--padding-lg);
+    text-align: center;
+  }
+
+  .holiday-intro__heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-style: var(--font-heading--style);
+    font-weight: var(--font-heading--weight);
+    font-size: clamp(2.25rem, min(8vw, 9vh), 5.5rem);
+    line-height: 1;
+    color: transparent;
+    background: linear-gradient(180deg, #fff3c4 10%, #e0b052 60%, #b4832f);
+    background-clip: text;
+    filter: drop-shadow(0 6px 20px rgb(0 0 0 / var(--opacity-50)));
+    text-wrap: balance;
+    animation: holiday-intro-rise 0.7s var(--animation-timing-fade-in) 0.55s both;
+  }
+
+  .holiday-intro__text {
+    margin: 0;
+    max-inline-size: 34ch;
+    font-size: clamp(1rem, 2.6vw, 1.375rem);
+    line-height: 1.4;
+    color: #f3e6cf;
+    text-wrap: balance;
+    animation: holiday-intro-rise 0.7s var(--animation-timing-fade-in) 1.4s both;
+  }
+
+  .holiday-intro__scene {
+    position: relative;
+    container-type: inline-size;
+    inline-size: min(92vw, 60vh);
+  }
+
+  .holiday-intro__santa {
+    animation: holiday-intro-santa-enter 0.9s var(--animation-timing-bounce) 0.1s both;
+  }
+
+  /* Gifts start at the sack mouth in the Santa artwork. The artwork never mirrors, so these offsets stay physical. */
+  .holiday-intro__gift {
+    position: absolute;
+    left: 17.75%;
+    top: 24%;
+    inline-size: 17%;
+    animation: holiday-intro-gift 1.1s cubic-bezier(0.2, 0.9, 0.25, 1) var(--gift-delay) both;
+  }
+
+  .holiday-intro__gift-art {
+    display: block;
+    filter: drop-shadow(0 10px 14px rgb(0 0 0 / var(--opacity-50)));
+    animation: holiday-intro-float 1.6s ease-in-out calc(var(--gift-delay) + 1.1s) infinite alternate;
+  }
+
+  .holiday-intro__gift-art svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .holiday-intro__gift--1 {
+    --gift-delay: 1s;
+    --gift-x: -19cqi;
+    --gift-y: -24cqi;
+    --gift-rotate: -16deg;
+    --gift-scale: 1.3;
+  }
+
+  .holiday-intro__gift--2 {
+    --gift-delay: 1.25s;
+    --gift-x: 14cqi;
+    --gift-y: -22cqi;
+    --gift-rotate: 12deg;
+    --gift-scale: 1.15;
+  }
+
+  .holiday-intro__gift--3 {
+    --gift-delay: 1.5s;
+    --gift-x: -18cqi;
+    --gift-y: 38cqi;
+    --gift-rotate: -8deg;
+    --gift-scale: 1.25;
+  }
+
+  .holiday-intro__gift--4 {
+    --gift-delay: 1.75s;
+    --gift-x: 64cqi;
+    --gift-y: -20cqi;
+    --gift-rotate: 18deg;
+    --gift-scale: 1.2;
+  }
+
+  .holiday-intro__close {
+    position: absolute;
+    inset-block-start: var(--padding-lg);
+    inset-inline-end: var(--padding-lg);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-2xs);
+    padding: var(--padding-xs) var(--padding-sm);
+    border: 1px solid rgb(255 248 236 / var(--opacity-35));
+    border-radius: 999px;
+    font-size: var(--font-size--xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    animation: holiday-intro-rise 0.5s var(--animation-timing-fade-in) 0.8s both;
+  }
+
+  .holiday-intro__close svg {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+
+  @keyframes holiday-intro-exit {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes holiday-intro-leave {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes holiday-intro-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @keyframes holiday-intro-santa-enter {
+    from {
+      opacity: 0;
+      transform: translateY(45%) scale(0.85);
+    }
+  }
+
+  @keyframes holiday-intro-gift {
+    0% {
+      opacity: 0;
+      transform: translate(0, 4cqi) scale(0.2) rotate(0deg);
+    }
+
+    18% {
+      opacity: 1;
+      transform: translate(0, -12cqi) scale(0.75) rotate(calc(var(--gift-rotate) * -0.5));
+    }
+
+    100% {
+      opacity: 1;
+      transform: translate(var(--gift-x), var(--gift-y)) scale(var(--gift-scale)) rotate(var(--gift-rotate));
+    }
+  }
+
+  @keyframes holiday-intro-float {
+    to {
+      transform: translateY(-6%);
+    }
+  }
+
+  @keyframes holiday-intro-twinkle {
+    from {
+      opacity: 0.25;
+      transform: scale(0.6);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Visitors who prefer reduced motion never get the intro; editor previews show a still scene that still fades out. */
+  @media (prefers-reduced-motion: reduce) {
+    .holiday-intro :is(.holiday-intro__star, .holiday-intro__heading, .holiday-intro__text, .holiday-intro__santa, .holiday-intro__gift-art, .holiday-intro__close) {
+      animation: none;
+    }
+
+    .holiday-intro .holiday-intro__gift {
+      opacity: 1;
+      transform: translate(var(--gift-x), var(--gift-y)) scale(var(--gift-scale)) rotate(var(--gift-rotate));
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.holiday_intro",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:info.holiday_intro"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "t:text_defaults.holiday_intro_heading"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:settings.text",
+      "default": "t:text_defaults.holiday_intro_text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.holiday_intro",
+      "category": "t:categories.decorative"
+    }
+  ]
+}
+{% endschema %}

@@ -9,6 +9,176 @@
  */
 {
   "sections": {
+    "jc_holiday_intro": {
+      "type": "holiday-intro",
+      "settings": {
+        "heading": "¡Feliz Nochebuena!",
+        "text": "Santa llegó con perfumes originales para regalar."
+      }
+    },
+    "jc_holiday_hero": {
+      "type": "holiday-hero",
+      "blocks": {
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 24
+          },
+          "blocks": {
+            "xmas_title": {
+              "type": "text",
+              "settings": {
+                "text": "<h1>La Navidad huele a regalo</h1>",
+                "width": "100%",
+                "max_width": "none",
+                "alignment": "left",
+                "type_preset": "h1",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "xmas_lead": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Regala <strong>perfumes árabes</strong> y <strong>perfumes de diseñador 100% originales</strong>: fragancias intensas y elegantes que se recuerdan. El regalo perfecto de Navidad, con envío a toda Guatemala.</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.25rem",
+                "line_height": "loose",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#f6efe3",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "xmas_buttons": {
+              "type": "group",
+              "name": "Botones",
+              "settings": {
+                "content_direction": "row",
+                "vertical_on_mobile": false,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 6,
+                "padding-block-end": 6,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "xmas_button_shop": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Comprar regalos",
+                    "link": "shopify://collections/all",
+                    "open_in_new_tab": false,
+                    "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}",
+                    "link_text_color": "",
+                    "width": "fit-content",
+                    "custom_width": 100,
+                    "width_mobile": "fit-content",
+                    "custom_width_mobile": 100
+                  },
+                  "blocks": {}
+                },
+                "xmas_button_catalog": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Ver catálogo",
+                    "link": "/collections",
+                    "open_in_new_tab": false,
+                    "style_class": "button-custom",
+                    "custom_button_background": "rgba(0,0,0,0)",
+                    "custom_button_text": "#f2ca72",
+                    "custom_button_border": "#c99a3d",
+                    "link_text_color": "",
+                    "width": "fit-content",
+                    "custom_width": 100,
+                    "width_mobile": "fit-content",
+                    "custom_width_mobile": 100
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "xmas_button_shop",
+                "xmas_button_catalog"
+              ]
+            }
+          },
+          "block_order": [
+            "xmas_title",
+            "xmas_lead",
+            "xmas_buttons"
+          ]
+        }
+      },
+      "settings": {
+        "image": "shopify://shop_images/hero-jc.png",
+        "media_position": "right",
+        "show_wreath": true,
+        "background_color": "#0b0907",
+        "show_snow": true,
+        "show_garland": true,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
     "jc_hero": {
       "type": "media-with-content",
       "blocks": {
@@ -21,7 +191,7 @@
             "link": "",
             "video_loop": true,
             "video_autoplay": false,
-            "image_position": "cover",
+            "image_position": "contain ",
             "video_position": "cover"
           },
           "blocks": {}
@@ -656,7 +826,8 @@
         "background_color": "#0b0907",
         "padding-block-start": 0,
         "padding-block-end": 0
-      }
+      },
+      "disabled": true
     },
     "jc_categories": {
       "type": "section",
@@ -821,82 +992,41 @@
           },
           "blocks": {
             "category_arabes": {
-              "type": "group",
-              "name": "Perfumes Árabes",
+              "type": "collection-card",
               "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
+                "collection": "perfumes-arabes",
+                "placement": "on_image",
                 "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-end",
-                "gap": 8,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fill",
-                "custom_height": 100,
-                "background_media": "image",
-                "background_color": "",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": true,
-                "overlay_color": "#000000d6",
-                "overlay_style": "gradient",
-                "gradient_direction": "to top",
+                "vertical_alignment": "flex-end",
+                "collection_card_gap": 8,
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 18,
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 24,
-                "padding-block-end": 24,
-                "padding-inline-start": 24,
-                "padding-inline-end": 24
+                "border_radius": 18
               },
               "blocks": {
-                "category_arabes_spacer": {
-                  "type": "spacer",
+                "collection-card-image": {
+                  "type": "_collection-card-image",
+                  "static": true,
                   "settings": {
-                    "size": "pixel",
-                    "percent_size": 100,
-                    "pixel_size": 152,
-                    "custom_mobile_size": true,
-                    "size_mobile": "pixel",
-                    "percent_size_mobile": 100,
-                    "pixel_size_mobile": 112
-                  },
-                  "blocks": {}
+                    "image_ratio": "landscape",
+                    "toggle_overlay": true,
+                    "overlay_color": "#000000d6",
+                    "overlay_style": "gradient",
+                    "gradient_direction": "to top",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_radius": 18
+                  }
                 },
                 "category_arabes_title": {
-                  "type": "text",
+                  "type": "collection-title",
                   "settings": {
-                    "text": "<h3>Perfumes Árabes</h3>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "left",
                     "type_preset": "h3",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
                     "text_color": "#ffffff",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
+                    "width": "100%"
+                  }
                 },
                 "category_arabes_text": {
                   "type": "text",
@@ -920,117 +1050,71 @@
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
-                  },
-                  "blocks": {}
+                  }
                 },
-                "category_arabes_link": {
-                  "type": "button",
+                "category_arabes_cta": {
+                  "type": "text",
                   "settings": {
-                    "label": "Ver colección →",
-                    "link": "/collections/perfumes-arabes",
-                    "open_in_new_tab": false,
-                    "style_class": "button-unstyled",
-                    "custom_button_background": "{{ settings.color_palette.foreground }}",
-                    "custom_button_text": "{{ settings.color_palette.background }}",
-                    "custom_button_border": "{{ settings.color_palette.background }}",
-                    "link_text_color": "#f2ca72",
+                    "text": "<p>Ver colección →</p>",
                     "width": "fit-content",
-                    "custom_width": 100,
-                    "width_mobile": "fit-content",
-                    "custom_width_mobile": 100
-                  },
-                  "blocks": {}
+                    "type_preset": "custom",
+                    "font": "var(--font-subheading--family)",
+                    "font_size": "0.875rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "uppercase",
+                    "wrap": "pretty",
+                    "text_color": "#f2ca72"
+                  }
                 }
               },
               "block_order": [
-                "category_arabes_spacer",
                 "category_arabes_title",
                 "category_arabes_text",
-                "category_arabes_link"
+                "category_arabes_cta"
               ]
             },
-            "category_el": {
-              "type": "group",
-              "name": "Para Él",
+            "category_disenador": {
+              "type": "collection-card",
               "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
+                "collection": "perfumes-de-disenador",
+                "placement": "on_image",
                 "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-end",
-                "gap": 8,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fill",
-                "custom_height": 100,
-                "background_media": "image",
-                "background_color": "",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": true,
-                "overlay_color": "#000000d6",
-                "overlay_style": "gradient",
-                "gradient_direction": "to top",
+                "vertical_alignment": "flex-end",
+                "collection_card_gap": 8,
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 18,
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 24,
-                "padding-block-end": 24,
-                "padding-inline-start": 24,
-                "padding-inline-end": 24
+                "border_radius": 18
               },
               "blocks": {
-                "category_el_spacer": {
-                  "type": "spacer",
+                "collection-card-image": {
+                  "type": "_collection-card-image",
+                  "static": true,
                   "settings": {
-                    "size": "pixel",
-                    "percent_size": 100,
-                    "pixel_size": 152,
-                    "custom_mobile_size": true,
-                    "size_mobile": "pixel",
-                    "percent_size_mobile": 100,
-                    "pixel_size_mobile": 112
-                  },
-                  "blocks": {}
+                    "image_ratio": "landscape",
+                    "toggle_overlay": true,
+                    "overlay_color": "#000000d6",
+                    "overlay_style": "gradient",
+                    "gradient_direction": "to top",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_radius": 18
+                  }
                 },
-                "category_el_title": {
-                  "type": "text",
+                "category_disenador_title": {
+                  "type": "collection-title",
                   "settings": {
-                    "text": "<h3>Para Él</h3>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "left",
                     "type_preset": "h3",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
                     "text_color": "#ffffff",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
+                    "width": "100%"
+                  }
                 },
-                "category_el_text": {
+                "category_disenador_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Fragancias con presencia, carácter y larga duración.</p>",
+                    "text": "<p>Fragancias icónicas de las grandes casas de diseñador, 100% originales.</p>",
                     "width": "100%",
                     "max_width": "none",
                     "alignment": "left",
@@ -1049,169 +1133,34 @@
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
-                  },
-                  "blocks": {}
+                  }
                 },
-                "category_el_link": {
-                  "type": "button",
+                "category_disenador_cta": {
+                  "type": "text",
                   "settings": {
-                    "label": "Ver colección →",
-                    "link": "/collections/para-el",
-                    "open_in_new_tab": false,
-                    "style_class": "button-unstyled",
-                    "custom_button_background": "{{ settings.color_palette.foreground }}",
-                    "custom_button_text": "{{ settings.color_palette.background }}",
-                    "custom_button_border": "{{ settings.color_palette.background }}",
-                    "link_text_color": "#f2ca72",
+                    "text": "<p>Ver colección →</p>",
                     "width": "fit-content",
-                    "custom_width": 100,
-                    "width_mobile": "fit-content",
-                    "custom_width_mobile": 100
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "category_el_spacer",
-                "category_el_title",
-                "category_el_text",
-                "category_el_link"
-              ]
-            },
-            "category_ella": {
-              "type": "group",
-              "name": "Para Ella",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "flex-end",
-                "gap": 8,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fill",
-                "custom_height": 100,
-                "background_media": "image",
-                "background_color": "",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": true,
-                "overlay_color": "#000000d6",
-                "overlay_style": "gradient",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 18,
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 24,
-                "padding-block-end": 24,
-                "padding-inline-start": 24,
-                "padding-inline-end": 24
-              },
-              "blocks": {
-                "category_ella_spacer": {
-                  "type": "spacer",
-                  "settings": {
-                    "size": "pixel",
-                    "percent_size": 100,
-                    "pixel_size": 152,
-                    "custom_mobile_size": true,
-                    "size_mobile": "pixel",
-                    "percent_size_mobile": 100,
-                    "pixel_size_mobile": 112
-                  },
-                  "blocks": {}
-                },
-                "category_ella_title": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<h3>Para Ella</h3>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "left",
-                    "type_preset": "h3",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "#ffffff",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "category_ella_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Aromas dulces, cremosos y sofisticados.</p>",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "left",
                     "type_preset": "custom",
-                    "font": "var(--font-body--family)",
+                    "font": "var(--font-subheading--family)",
                     "font_size": "0.875rem",
                     "line_height": "normal",
                     "letter_spacing": "normal",
-                    "case": "none",
+                    "case": "uppercase",
                     "wrap": "pretty",
-                    "text_color": "#eee4d6",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "category_ella_link": {
-                  "type": "button",
-                  "settings": {
-                    "label": "Ver colección →",
-                    "link": "/collections/para-ella",
-                    "open_in_new_tab": false,
-                    "style_class": "button-unstyled",
-                    "custom_button_background": "{{ settings.color_palette.foreground }}",
-                    "custom_button_text": "{{ settings.color_palette.background }}",
-                    "custom_button_border": "{{ settings.color_palette.background }}",
-                    "link_text_color": "#f2ca72",
-                    "width": "fit-content",
-                    "custom_width": 100,
-                    "width_mobile": "fit-content",
-                    "custom_width_mobile": 100
-                  },
-                  "blocks": {}
+                    "text_color": "#f2ca72"
+                  }
                 }
               },
               "block_order": [
-                "category_ella_spacer",
-                "category_ella_title",
-                "category_ella_text",
-                "category_ella_link"
+                "category_disenador_title",
+                "category_disenador_text",
+                "category_disenador_cta"
               ]
             }
           },
           "block_order": [
             "category_arabes",
-            "category_el",
-            "category_ella"
+            "category_disenador"
           ]
         }
       },
@@ -3575,6 +3524,8 @@
     }
   },
   "order": [
+    "jc_holiday_intro",
+    "jc_holiday_hero",
     "jc_hero",
     "jc_categories",
     "product_list_fa6P9H",

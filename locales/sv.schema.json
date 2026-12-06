@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "holiday_intro": "Högtidsintro",
+    "holiday_hero": "Högtidshuvudbild",
     "404": "404",
     "colors": "Färgpalett",
     "custom_section": "Anpassad sektion",
@@ -172,6 +174,10 @@
     "disclosures": "Upplysningar"
   },
   "settings": {
+    "christmas_tree": "Julgran",
+    "show_wreath": "Krans runt bilden",
+    "show_garland": "Girlang",
+    "show_snow": "Snöfall",
     "alignment": "Justering",
     "autoplay": "Autouppspelning",
     "background": "Bakgrund",
@@ -999,6 +1005,7 @@
     "page_text_color_contrast_info": "Sektioner med anpassad bakgrundsfärg använder endast den här textfärgen om färgkontrasten är tillräcklig."
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Presenter som blir ihågkomna</h1>",
     "share_information_about_your": "<p>Dela information om ditt varumärke med dina kunder. Beskriv en produkt, gör tillkännagivanden eller välkomna kunder till din butik.</p>",
     "bestseller_h2": "<h2>Bästsäljare</h2>",
     "bestseller_h3": "<h3>Bästsäljare</h3>",
@@ -1056,6 +1063,8 @@
     "featured_collection_h3": "<h3>Utvald kollektion</h3>"
   },
   "text_defaults": {
+    "holiday_intro_text": "Tomten är här med presenter till alla.",
+    "holiday_intro_heading": "Trevliga helgdagar!",
     "button_label": "Handla nu",
     "collapsible_row": "Komprimerbar rad",
     "heading": "Rubrik",
@@ -1094,6 +1103,7 @@
     "disclosures": "Upplysningar"
   },
   "info": {
+    "holiday_intro": "Spelas upp en gång per besök och hoppas över för besökare som minskar rörelse. Välj den här sektionen för att förhandsgranska den.",
     "video_alt_text": "Beskriv videon för användare av hjälpmedelsteknik",
     "video_autoplay": "Videor kommer att vara tystade som standard",
     "video_external": "Använd en URL från YouTube eller Vimeo",

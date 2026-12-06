@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "pause_animations": "Pauziraj animacije",
     "account": "Nalog",
     "active_filters": "Aktivni filteri:",
     "cart": "Korpa",

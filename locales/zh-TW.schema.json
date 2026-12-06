@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "holiday_intro": "節日開場動畫",
+    "holiday_hero": "節日主視覺",
     "404": "404",
     "colors": "調色盤",
     "custom_section": "自訂區段",
@@ -172,6 +174,10 @@
     "disclosures": "資訊揭露"
   },
   "settings": {
+    "christmas_tree": "聖誕樹",
+    "show_wreath": "圖片周圍的花圈",
+    "show_garland": "裝飾彩帶",
+    "show_snow": "飄雪",
     "alignment": "對齊",
     "autoplay": "自動播放",
     "background": "背景",
@@ -999,6 +1005,7 @@
     "page_text_color_contrast_info": "具有自訂背景顏色的區段，僅在色彩對比度充足時才會使用此文字顏色。"
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>令人難忘的禮物</h1>",
     "share_information_about_your": "<p>向顧客分享您的品牌故事。可用來敘述產品、發布公告，或歡迎顧客造訪您的商店。</p>",
     "bestseller_h2": "<h2>熱銷商品</h2>",
     "bestseller_h3": "<h3>熱銷商品</h3>",
@@ -1056,6 +1063,8 @@
     "introducing_p": "<p><em>全新推出</em></p>"
   },
   "text_defaults": {
+    "holiday_intro_text": "聖誕老人帶著禮物來看大家囉。",
+    "holiday_intro_heading": "節日快樂！",
     "button_label": "立即選購",
     "collapsible_row": "可摺疊列",
     "heading": "標題",
@@ -1094,6 +1103,7 @@
     "disclosures": "資訊揭露"
   },
   "info": {
+    "holiday_intro": "每次造訪播放一次，對減少動態效果的訪客會略過。選取此區段即可預覽。",
     "carousel_layout_on_mobile": "在行動裝置上一律使用輪播",
     "video_alt_text": "為使用輔助技術的使用者描述影片",
     "video_autoplay": "影片預設為靜音播放",

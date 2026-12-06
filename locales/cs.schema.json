@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "holiday_intro": "Sváteční úvod",
+    "holiday_hero": "Sváteční hero",
     "404": "404",
     "colors": "Paleta barev",
     "custom_section": "Vlastní sekce",
@@ -172,6 +174,10 @@
     "disclosures": "Prohlášení"
   },
   "settings": {
+    "christmas_tree": "Vánoční stromek",
+    "show_wreath": "Věnec kolem obrázku",
+    "show_garland": "Girlanda",
+    "show_snow": "Sněžení",
     "alignment": "Zarovnání",
     "autoplay": "Automatické přehrávání",
     "background": "Pozadí",
@@ -999,6 +1005,7 @@
     "page_text_color_contrast_info": "Sekce s vlastní barvou pozadí použijí tuto barvu textu pouze v případě dostatečného barevného kontrastu."
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Dárky, na které se nezapomíná</h1>",
     "share_information_about_your": "<p>Sdílejte informace o značce se zákazníky. Popište produkt, oznamte novinky nebo přivítejte zákazníky v obchodě.</p>",
     "bestseller_h2": "<h2>Nejprodávanější</h2>",
     "bestseller_h3": "<h3>Nejprodávanější</h3>",
@@ -1056,6 +1063,8 @@
     "featured_collection_h3": "<h3>Doporučená kolekce</h3>"
   },
   "text_defaults": {
+    "holiday_intro_text": "Santa je tady s dárky pro všechny.",
+    "holiday_intro_heading": "Veselé svátky!",
     "button_label": "Nakupujte nyní",
     "collapsible_row": "Rozbalovací řádek",
     "heading": "Nadpis",
@@ -1094,6 +1103,7 @@
     "disclosures": "Prohlášení"
   },
   "info": {
+    "holiday_intro": "Přehraje se jednou za návštěvu a u návštěvníků s omezeným pohybem se přeskočí. Pro náhled vyberte tuto sekci.",
     "video_alt_text": "Popište video pro uživatele asistivních technologií",
     "video_autoplay": "Videa budou ve výchozím nastavení ztlumená",
     "video_external": "Použijte URL z YouTube nebo Vimeo",

@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "holiday_intro": "Tatil girişi",
+    "holiday_hero": "Tatil hero alanı",
     "404": "404",
     "custom_section": "Özel bölüm",
     "icon": "Simge",
@@ -172,6 +174,10 @@
     "disclosures": "Bildirimler"
   },
   "settings": {
+    "christmas_tree": "Yılbaşı ağacı",
+    "show_wreath": "Görselin etrafında çelenk",
+    "show_garland": "Girlant",
+    "show_snow": "Kar yağışı",
     "autoplay": "Otomatik oynatma",
     "background": "Arka plan",
     "border_radius": "Köşe yarıçapı",
@@ -999,6 +1005,7 @@
     "page_text_color_contrast_info": "Özel arka plan rengine sahip bölümler, yalnızca yeterli renk kontrastı olduğunda bu metin rengini kullanır."
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Unutulmayacak hediyeler</h1>",
     "share_information_about_your": "<p>Markanızla ilgili bilgileri müşterilerinizle paylaşın. Bir ürünü açıklayın, duyurular yapın veya mağazanıza gelen müşterileri karşılayın.</p>",
     "bestseller_h2": "<h2>Çok satanlar</h2>",
     "bestseller_h3": "<h3>Çok satanlar</h3>",
@@ -1056,6 +1063,8 @@
     "introducing_p": "<p><em>Karşınızda</em></p>"
   },
   "text_defaults": {
+    "holiday_intro_text": "Noel Baba herkese hediyelerle geldi.",
+    "holiday_intro_heading": "İyi tatiller!",
     "collapsible_row": "Daraltılabilir satır",
     "button_label": "Hemen alışveriş yap",
     "heading": "Başlık",
@@ -1094,6 +1103,7 @@
     "disclosures": "Bildirimler"
   },
   "info": {
+    "holiday_intro": "Her ziyarette bir kez oynatılır ve hareketi azaltan ziyaretçiler için atlanır. Önizlemek için bu bölümü seçin.",
     "video_alt_text": "Yardımcı teknoloji kullanıcıları için videoyu açıklayın",
     "video_autoplay": "Videolar varsayılan olarak sessize alınır",
     "video_external": "Bir YouTube veya Vimeo URL'si kullanın",

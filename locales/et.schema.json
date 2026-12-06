@@ -158,6 +158,7 @@
     "navigation": "Navigeerimine"
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Kingitused, mis jäävad meelde</h1>",
     "join_our_email_list": "<h2>Liitu meie meililistiga</h2>",
     "get_exclusive_deals_and_early_access_to_new_products": "<p>Saa eksklusiivseid pakkumisi ja varajane juurdepääs uutele toodetele.</p>",
     "artistry_in_action": "<p>Kunstilooming tegevuses </p>",
@@ -215,6 +216,7 @@
     "work_quickly_to_ship": "<p>Töötame kiiresti, et lähetada sinu tellimus esimesel võimalusel. Kui tellimus on teele pandud, saad e-kirja lisateabega. Tarneajad sõltuvad sinu asukohast.</p>"
   },
   "info": {
+    "holiday_intro": "Esitatakse üks kord külastuse kohta ja jäetakse vahele külastajatele, kes vähendavad liikumist. Eelvaate nägemiseks vali see jaotis.",
     "actions_display_style": "Mobiilivaates kasutatakse alati ikoone",
     "applies_on_image_only": "Kehtib ainult piltidele",
     "aspect_ratio_adjusted": "Kohandatud osades paigutustes",
@@ -246,6 +248,8 @@
     "show_physical_stores_help": "Kuva ka füüsiliseks müügikeskkonnaks märgitud asukohad, kus toode on laos, isegi kui seal ei pakuta järeletulemist."
   },
   "names": {
+    "holiday_intro": "Pühade sissejuhatus",
+    "holiday_hero": "Pühade kuvabänner",
     "column": "Veerg",
     "product_title": "Toote pealkiri",
     "custom_liquid": "Kohandatud Liquid",
@@ -691,6 +695,10 @@
     "below_media": "Meedia all"
   },
   "settings": {
+    "christmas_tree": "Jõulupuu",
+    "show_wreath": "Pärg pildi ümber",
+    "show_garland": "Vanik",
+    "show_snow": "Lumesadu",
     "accordion": "Akordion",
     "account": "Konto",
     "actions_display_style": "Menüü stiil",
@@ -1108,6 +1116,8 @@
     "show_physical_stores": "Kuva füüsilised poed"
   },
   "text_defaults": {
+    "holiday_intro_text": "Jõuluvana on siin kingitustega kõigile.",
+    "holiday_intro_heading": "Häid pühi!",
     "accordion_heading": "Akordioni pealkiri",
     "are_purchases_final_sale": "Kas mõni ost on lõplik?",
     "be_bold": "Ole julge.",

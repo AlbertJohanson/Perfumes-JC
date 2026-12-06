@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "holiday_intro": "Intro navideña",
+    "holiday_hero": "Hero navideño",
     "404": "404",
     "colors": "Paleta de colores",
     "custom_section": "Sección personalizada",
@@ -172,6 +174,10 @@
     "disclosures": "Divulgaciones"
   },
   "settings": {
+    "christmas_tree": "Árbol de Navidad",
+    "show_wreath": "Corona alrededor de la imagen",
+    "show_garland": "Guirnalda",
+    "show_snow": "Nieve",
     "alignment": "Alineación",
     "autoplay": "Reproducción automática",
     "background": "Fondo",
@@ -999,6 +1005,7 @@
     "page_text_color_contrast_info": "Las secciones con un color de fondo personalizado usarán este color del texto solo cuando haya suficiente contraste de color."
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Regalos que se recuerdan</h1>",
     "share_information_about_your": "<p>Comparte información sobre tu marca con tus clientes. Describe un producto, anuncia novedades o da la bienvenida a quienes visitan tu tienda.</p>",
     "bestseller_h2": "<h2>Más vendidos</h2>",
     "bestseller_h3": "<h3>Más vendidos</h3>",
@@ -1056,6 +1063,8 @@
     "shop_collection": "<p>Descubre nuestra colección seleccionada con favoritos seleccionados a mano que combinan estilo y calidad.</p>"
   },
   "text_defaults": {
+    "holiday_intro_text": "Santa llegó con regalos para todos.",
+    "holiday_intro_heading": "¡Felices fiestas!",
     "button_label": "Comprar ahora",
     "collapsible_row": "Fila plegable",
     "heading": "Título",
@@ -1094,6 +1103,7 @@
     "disclosures": "Divulgaciones"
   },
   "info": {
+    "holiday_intro": "Se reproduce una vez por visita y se omite para quienes reducen el movimiento. Selecciona esta sección para previsualizarla.",
     "carousel_layout_on_mobile": "En dispositivos móviles siempre se usa el carrusel",
     "video_alt_text": "Describe el video para personas usuarias de tecnologías de asistencia",
     "video_autoplay": "Los videos estarán silenciados de forma predeterminada",

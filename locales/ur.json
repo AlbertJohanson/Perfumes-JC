@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "pause_animations": "اینیمیشنز روکیں",
     "account": "اکاؤنٹ",
     "active_filters": "فعال فلٹر:",
     "cart": "کارٹ",

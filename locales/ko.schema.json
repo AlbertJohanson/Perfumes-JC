@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "holiday_intro": "홀리데이 인트로",
+    "holiday_hero": "홀리데이 히어로",
     "404": "404",
     "custom_section": "사용자 지정 섹션",
     "icon": "아이콘",
@@ -172,6 +174,10 @@
     "disclosures": "고지 사항"
   },
   "settings": {
+    "christmas_tree": "크리스마스트리",
+    "show_wreath": "이미지 주변 리스",
+    "show_garland": "가랜드",
+    "show_snow": "눈 내리기",
     "autoplay": "자동 재생",
     "background": "배경",
     "border_radius": "모서리 반경",
@@ -999,6 +1005,7 @@
     "page_text_color_contrast_info": "사용자 지정 배경 색상이 있는 섹션은 색상 대비가 충분한 경우에만 이 텍스트 색상을 사용합니다."
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>오래 기억될 선물</h1>",
     "share_information_about_your": "<p>고객과 브랜드에 대한 정보를 공유하세요. 제품을 설명하거나, 공지 사항을 알리거나, 스토어를 방문하는 고객을 환영할 수 있습니다.</p>",
     "bestseller_h2": "<h2>베스트셀러</h2>",
     "bestseller_h3": "<h3>베스트셀러</h3>",
@@ -1056,6 +1063,8 @@
     "featured_collection_h3": "<h3>추천 컬렉션</h3>"
   },
   "text_defaults": {
+    "holiday_intro_text": "산타가 모두를 위한 선물을 가지고 왔어요.",
+    "holiday_intro_heading": "즐거운 연말 보내세요!",
     "collapsible_row": "축소 가능 행",
     "button_label": "지금 쇼핑하기",
     "heading": "제목",
@@ -1094,6 +1103,7 @@
     "disclosures": "고지 사항"
   },
   "info": {
+    "holiday_intro": "방문당 한 번 재생되며 동작 줄이기를 사용하는 방문자에게는 건너뜁니다. 미리 보려면 이 섹션을 선택하세요.",
     "carousel_layout_on_mobile": "모바일에서는 항상 캐러셀이 사용됩니다.",
     "video_alt_text": "보조 기술 사용자를 위해 비디오를 설명하세요",
     "video_autoplay": "비디오는 기본적으로 음소거됩니다",

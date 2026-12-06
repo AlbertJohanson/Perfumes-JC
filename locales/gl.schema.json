@@ -158,6 +158,7 @@
     "navigation": "Navegación"
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Agasallos que se lembran</h1>",
     "join_our_email_list": "<h2>Únete á nosa lista de correo electrónico</h2>",
     "get_exclusive_deals_and_early_access_to_new_products": "<p>Consigue ofertas exclusivas e acceso anticipado a novos produtos.</p>",
     "artistry_in_action": "<p>Arte en acción </p>",
@@ -215,6 +216,7 @@
     "work_quickly_to_ship": "<p>Traballaremos rapidamente para enviar o teu pedido o antes posible. Unha vez que se envíe o pedido, recibirás un correo electrónico con máis información. Os prazos de entrega varían en función da túa localización.</p>"
   },
   "info": {
+    "holiday_intro": "Reprodúcese unha vez por visita e omítese para quen reduce o movemento. Selecciona esta sección para previsualizala.",
     "actions_display_style": "As iconas úsanse sempre nos móbiles",
     "applies_on_image_only": "Aplica só a imaxes",
     "aspect_ratio_adjusted": "Axustado nalgúns deseños",
@@ -246,6 +248,8 @@
     "show_physical_stores_help": "Listar tamén as localizacións marcadas como escaparate físico que teñan o produto en stock, aínda que non ofrezan a recollida."
   },
   "names": {
+    "holiday_intro": "Introdución de Nadal",
+    "holiday_hero": "Hero de Nadal",
     "column": "Columna",
     "product_title": "Título do produto",
     "custom_liquid": "Liquid personalizado",
@@ -691,6 +695,10 @@
     "below_media": "Baixo o elemento multimedia"
   },
   "settings": {
+    "christmas_tree": "Árbore de Nadal",
+    "show_wreath": "Coroa arredor da imaxe",
+    "show_garland": "Grilanda",
+    "show_snow": "Neve",
     "accordion": "Acordeón",
     "account": "Conta",
     "actions_display_style": "Estilo do menú",
@@ -1108,6 +1116,8 @@
     "show_physical_stores": "Mostrar tendas físicas"
   },
   "text_defaults": {
+    "holiday_intro_text": "Papá Noel chegou con agasallos para todos.",
+    "holiday_intro_heading": "Boas festas!",
     "accordion_heading": "Título do acordeón",
     "are_purchases_final_sale": "Hai algunha compra de venda final?",
     "be_bold": "Atrévete.",

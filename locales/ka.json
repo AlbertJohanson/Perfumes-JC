@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "pause_animations": "ანიმაციების დაპაუზება",
     "account": "ანგარიში",
     "active_filters": "აქტიური ფილტრები:",
     "cart": "კალათა",

@@ -9,6 +9,11 @@
 {% liquid
   assign block_settings = block.settings
   assign effective_submenu_color = block_settings.background_color | default: settings.page_background_color
+
+  # Collection tiles in the mega menu and the drawer share one style owner.
+  if block_settings.menu_style == 'collection_images'
+    render 'menu-collection-tile-styles'
+  endif
 %}
 
 {% case variant %}

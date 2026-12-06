@@ -158,6 +158,7 @@
     "navigation": "التنقل"
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>هدايا لا تُنسى</h1>",
     "join_our_email_list": "<h2>انضم إلى قائمتنا البريدية</h2>",
     "get_exclusive_deals_and_early_access_to_new_products": "<p>احصل على صفقات حصرية ووصول مبكر إلى المنتجات الجديدة.</p>",
     "artistry_in_action": "<p>الفن في العمل </p>",
@@ -215,6 +216,7 @@
     "work_quickly_to_ship": "<p>سنعمل بسرعة لشحن طلبك في أقرب وقت ممكن. بمجرد شحن طلبك، ستتلقى رسالة بريد إلكتروني تحتوي على مزيد من المعلومات. تختلف أوقات التوصيل حسب موقعك.</p>"
   },
   "info": {
+    "holiday_intro": "يتم تشغيلها مرة واحدة في كل زيارة ويتم تخطيها للزوار الذين يقللون الحركة. حدد هذا القسم لمعاينتها.",
     "actions_display_style": "تُستخدم الأيقونات دائماً على الهاتف المحمول",
     "applies_on_image_only": "ينطبق على الصور فقط",
     "aspect_ratio_adjusted": "معدل في بعض التخطيطات",
@@ -246,6 +248,8 @@
     "show_physical_stores_help": "إدراج المواقع المحددة كواجهة متجر فعلية والتي يتوفر فيها المنتج في المخزون أيضًا، حتى عندما لا توفر استلام الطلب."
   },
   "names": {
+    "holiday_intro": "مقدمة العطلات",
+    "holiday_hero": "صورة رئيسية للعطلات",
     "column": "عمود",
     "product_title": "عنوان المنتج",
     "custom_liquid": "Liquid مخصص",
@@ -691,6 +695,10 @@
     "below_media": "أسفل الوسائط"
   },
   "settings": {
+    "christmas_tree": "شجرة عيد الميلاد",
+    "show_wreath": "إكليل حول الصورة",
+    "show_garland": "زينة معلّقة",
+    "show_snow": "تساقط الثلوج",
     "accordion": "أكورديون",
     "account": "حساب",
     "actions_display_style": "نمط القائمة",
@@ -1108,6 +1116,8 @@
     "show_physical_stores": "إظهار المتاجر الفعلية"
   },
   "text_defaults": {
+    "holiday_intro_text": "بابا نويل هنا ومعه هدايا للجميع.",
+    "holiday_intro_heading": "عطلات سعيدة!",
     "accordion_heading": "عنوان القائمة المنسدلة",
     "are_purchases_final_sale": "هل هناك أي مشتريات تعتبر بيعاً نهائياً؟",
     "be_bold": "كن جريئًا.",

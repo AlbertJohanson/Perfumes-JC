@@ -166,6 +166,7 @@
     "navigation": "Navigation"
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Gifts they'll remember</h1>",
     "join_our_email_list": "<h2>Join our email list</h2>",
     "get_exclusive_deals_and_early_access_to_new_products": "<p>Get exclusive deals and early access to new products.</p>",
     "artistry_in_action": "<p>Artistry in action </p>",
@@ -223,6 +224,7 @@
     "work_quickly_to_ship": "<p>We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location.</p>"
   },
   "info": {
+    "holiday_intro": "Plays once per visit and is skipped for visitors who reduce motion. Select this section to preview it.",
     "actions_display_style": "Icons are always used on mobile",
     "applies_on_image_only": "Applies to images only",
     "aspect_ratio_adjusted": "Adjusted in some layouts",
@@ -254,6 +256,8 @@
     "show_physical_stores_help": "Also list locations marked as a physical storefront that have the product in stock, even when they don't offer pickup."
   },
   "names": {
+    "holiday_intro": "Holiday intro",
+    "holiday_hero": "Holiday hero",
     "column": "Column",
     "product_title": "Product title",
     "custom_liquid": "Custom Liquid",
@@ -749,6 +753,10 @@
     "below_media": "Below media"
   },
   "settings": {
+    "christmas_tree": "Christmas tree",
+    "show_wreath": "Wreath around image",
+    "show_garland": "Garland",
+    "show_snow": "Snowfall",
     "accordion": "Accordion",
     "account": "Account",
     "actions_display_style": "Menu style",
@@ -1206,6 +1214,8 @@
     "bottom_row_text": "Bottom row text"
   },
   "text_defaults": {
+    "holiday_intro_text": "Santa is here with gifts for everyone.",
+    "holiday_intro_heading": "Happy holidays!",
     "accordion_heading": "Accordion heading",
     "are_purchases_final_sale": "Are any purchases final sale?",
     "be_bold": "Be bold.",

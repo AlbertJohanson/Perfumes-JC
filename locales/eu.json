@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "pause_animations": "Pausatu animazioak",
     "account": "Kontua",
     "active_filters": "Iragazki aktiboak:",
     "cart": "Saskia",

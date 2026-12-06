@@ -1,0 +1,161 @@
+{%- doc -%}
+  Renders a modern decorative frame for a circular image: metallic gold rings, a string of
+  twinkling gold beads, gold sparkles, two holly sprigs, and a gold bow with a red knot.
+  It is drawn on a 400 by 440 grid around a circle centered at 200, 196 with a 138 unit
+  radius, so a circular image placed at those proportions sits inside the rings. Beads and
+  sparkles twinkle unless an ancestor sets `data-holiday-motion="paused"` or the visitor
+  prefers reduced motion.
+
+  @param {string} uid - Unique suffix for SVG ids, such as the section id.
+  @param {string} [class] - Additional classes for the SVG element.
+
+  @example
+  {% render 'holiday-wreath', uid: section.id, class: 'holiday-hero__wreath' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign id_prefix = 'HolidayFrame-' | append: uid
+  assign holly_angles = '38,222' | split: ','
+  # Sparkles as x,y,scale.
+  assign sparkles = '200,20,1.5|336,74,0.8|382,200,0.6|332,318,0.75|70,308,0.85|24,176,0.6|78,58,0.95|262,30,0.55|130,24,0.5' | split: '|'
+-%}
+
+<svg
+  class="holiday-wreath {{ class }}"
+  viewBox="0 0 400 440"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id="{{ id_prefix }}-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3c4"/>
+      <stop offset="0.3" stop-color="#e8c06a"/>
+      <stop offset="0.55" stop-color="#a87a2c"/>
+      <stop offset="0.8" stop-color="#f7dc8b"/>
+      <stop offset="1" stop-color="#b8892f"/>
+    </linearGradient>
+    <linearGradient id="{{ id_prefix }}-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ec3b52"/>
+      <stop offset="1" stop-color="#9c0c22"/>
+    </linearGradient>
+    <linearGradient id="{{ id_prefix }}-leaf" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1f7a4a"/>
+      <stop offset="1" stop-color="#0d4a2b"/>
+    </linearGradient>
+    <path id="{{ id_prefix }}-sparkle" d="M0 -10C1 -3 3 -1 10 0C3 1 1 3 0 10C-1 3 -3 1 -10 0C-3 -1 -1 -3 0 -10Z"/>
+  </defs>
+
+  <g fill="none">
+    <circle cx="200" cy="196" r="152" stroke="#000000" stroke-width="12" opacity="0.25"/>
+    <circle cx="200" cy="196" r="152" stroke="url(#{{ id_prefix }}-gold)" stroke-width="7"/>
+    <circle cx="200" cy="196" r="142" stroke="url(#{{ id_prefix }}-gold)" stroke-width="1.2" opacity="0.7"/>
+    <circle cx="200" cy="196" r="162" stroke="url(#{{ id_prefix }}-gold)" stroke-width="1.5" opacity="0.75"/>
+    <circle
+      class="holiday-wreath__beads holiday-wreath__beads--a"
+      cx="200"
+      cy="196"
+      r="171"
+      stroke="#f7dc8b"
+      stroke-width="3.6"
+      stroke-linecap="round"
+      stroke-dasharray="0.01 10.74"
+    />
+    <circle
+      class="holiday-wreath__beads holiday-wreath__beads--b"
+      cx="200"
+      cy="196"
+      r="171"
+      stroke="#fff6dc"
+      stroke-width="3.6"
+      stroke-linecap="round"
+      stroke-dasharray="0.01 10.74"
+      stroke-dashoffset="5.37"
+    />
+  </g>
+
+  {%- for angle in holly_angles -%}
+    <g transform="rotate({{ angle }} 200 196) translate(200 44)">
+      <path d="M0 0Q-16 -14 -38 -6Q-18 4 0 0Z" fill="url(#{{ id_prefix }}-leaf)" stroke="#e0b052" stroke-width="0.8"/>
+      <path d="M0 0Q16 -14 38 -6Q18 4 0 0Z" fill="url(#{{ id_prefix }}-leaf)" stroke="#e0b052" stroke-width="0.8"/>
+      <path d="M-2 -1L-34 -6M2 -1L34 -6" stroke="#e0b052" stroke-width="0.7" opacity="0.8"/>
+      <circle cx="-5" cy="2" r="5" fill="url(#{{ id_prefix }}-red)"/>
+      <circle cx="5" cy="2" r="5" fill="url(#{{ id_prefix }}-red)"/>
+      <circle cx="0" cy="-6" r="5" fill="url(#{{ id_prefix }}-red)"/>
+      <circle cx="-6.4" cy="0.6" r="1.3" fill="#ffffff" opacity="0.7"/>
+      <circle cx="3.6" cy="0.6" r="1.3" fill="#ffffff" opacity="0.7"/>
+      <circle cx="-1.4" cy="-7.4" r="1.3" fill="#ffffff" opacity="0.7"/>
+    </g>
+  {%- endfor -%}
+
+  {%- for sparkle in sparkles -%}
+    {%- assign parts = sparkle | split: ',' -%}
+    <g transform="translate({{ parts[0] }} {{ parts[1] }}) scale({{ parts[2] }})">
+      <use
+        class="holiday-wreath__sparkle"
+        href="#{{ id_prefix }}-sparkle"
+        fill="url(#{{ id_prefix }}-gold)"
+        style="--i: {{ forloop.index }};"
+      />
+    </g>
+  {%- endfor -%}
+
+  <g transform="translate(200 360) scale(0.9)">
+    <path d="M-3 4C-10 22 -18 40 -28 58L-17 54L-11 66C-4 46 0 26 3 6Z" fill="url(#{{ id_prefix }}-gold)" stroke="#8a6420" stroke-width="0.8"/>
+    <path d="M3 4C10 22 18 40 28 58L17 54L11 66C4 46 0 26 -3 6Z" fill="url(#{{ id_prefix }}-gold)" stroke="#8a6420" stroke-width="0.8"/>
+    <path d="M0 0C-10 -24 -46 -32 -50 -10C-53 8 -22 12 0 0Z" fill="url(#{{ id_prefix }}-gold)" stroke="#8a6420" stroke-width="1"/>
+    <path d="M0 0C10 -24 46 -32 50 -10C53 8 22 12 0 0Z" fill="url(#{{ id_prefix }}-gold)" stroke="#8a6420" stroke-width="1"/>
+    <path d="M-5 -2C-15 -16 -34 -20 -39 -9M5 -2C15 -16 34 -20 39 -9" fill="none" stroke="#fff3c4" stroke-width="1.6" opacity="0.7"/>
+    <rect x="-9" y="-9" width="18" height="18" rx="6" fill="url(#{{ id_prefix }}-red)" stroke="#e0b052" stroke-width="1.2"/>
+  </g>
+</svg>
+
+{% stylesheet %}
+  .holiday-wreath__beads--a {
+    animation: holiday-wreath-twinkle 1.8s ease-in-out infinite;
+  }
+
+  .holiday-wreath__beads--b {
+    animation: holiday-wreath-twinkle 1.8s ease-in-out -0.9s infinite;
+  }
+
+  .holiday-wreath__sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: holiday-wreath-sparkle 2.4s ease-in-out calc(var(--i) * -0.53s) infinite;
+  }
+
+  [data-holiday-motion='paused'] :is(.holiday-wreath__beads, .holiday-wreath__sparkle) {
+    animation-play-state: paused;
+  }
+
+  @keyframes holiday-wreath-twinkle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  @keyframes holiday-wreath-sparkle {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.35;
+      transform: scale(0.6);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .holiday-wreath__beads,
+    .holiday-wreath__sparkle {
+      animation: none;
+    }
+  }
+{% endstylesheet %}

@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "holiday_intro": "Introdução de fim de ano",
+    "holiday_hero": "Hero de fim de ano",
     "404": "404",
     "colors": "Paleta de cores",
     "custom_section": "Seção personalizada",
@@ -172,6 +174,10 @@
     "disclosures": "Divulgações"
   },
   "settings": {
+    "christmas_tree": "Árvore de Natal",
+    "show_wreath": "Coroa ao redor da imagem",
+    "show_garland": "Guirlanda",
+    "show_snow": "Neve caindo",
     "alignment": "Alinhamento",
     "autoplay": "Reprodução automática",
     "background": "Plano de fundo",
@@ -999,6 +1005,7 @@
     "page_text_color_contrast_info": "Seções com uma cor de fundo personalizada usarão esta cor do texto apenas quando houver contraste de cor suficiente."
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Presentes inesquecíveis</h1>",
     "share_information_about_your": "<p>Compartilhe informações sobre sua marca com seus clientes. Descreva um produto, faça anúncios ou dê as boas-vindas aos clientes em sua loja.</p>",
     "bestseller_h2": "<h2>Mais vendidos</h2>",
     "bestseller_h3": "<h3>Mais vendidos</h3>",
@@ -1056,6 +1063,8 @@
     "introducing_p": "<p><em>Apresentando</em></p>"
   },
   "text_defaults": {
+    "holiday_intro_text": "O Papai Noel chegou com presentes para todos.",
+    "holiday_intro_heading": "Boas festas!",
     "button_label": "Compre agora",
     "collapsible_row": "Linha expansível",
     "heading": "Título",
@@ -1094,6 +1103,7 @@
     "disclosures": "Divulgações"
   },
   "info": {
+    "holiday_intro": "É exibida uma vez por visita e ignorada para visitantes que reduzem o movimento. Selecione esta seção para visualizá-la.",
     "video_alt_text": "Descreva o vídeo para usuários de tecnologia assistiva",
     "video_autoplay": "Os vídeos ficarão sem som por padrão",
     "video_external": "Use um URL do YouTube ou do Vimeo",

@@ -1,0 +1,559 @@
+{% comment %}
+  Section contract.
+  Seasonal hero region: a brand image, optionally framed by a pine wreath and cropped to a
+  circle that always fits inside the section, beside the static
+  `_content-without-appearance` content block, with optional snowfall and a garland along
+  the bottom edge. `holiday-hero-component` owns the decorative motion state and its
+  pause control, and remembers a visitor's choice across pages.
+  @example
+  <!-- Add "Holiday hero" in the theme editor, pick a circular image, and edit the content blocks -->
+{% endcomment %}
+
+<script
+  src="{{ 'holiday.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+{% liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+
+  assign image = section.settings.image
+  assign show_wreath = false
+  if section.settings.show_wreath and image != blank
+    assign show_wreath = true
+  endif
+
+  # The holiday intro renders no in-flow content, so a hero right after it is still the first visible section.
+  assign image_loading = 'lazy'
+  assign image_fetch_priority = 'auto'
+  if section.index <= 2
+    assign image_loading = 'eager'
+    assign image_fetch_priority = 'high'
+  endif
+
+  # The framed image spans 69% of a frame capped at 30rem on desktop and 21rem on mobile.
+  if show_wreath
+    assign image_sizes = '(min-width: 750px) 332px, min(232px, 62vw)'
+  else
+    assign image_sizes = '(min-width: 750px) min(480px, 46vw), min(336px, 90vw)'
+  endif
+
+  assign has_motion = false
+  if section.settings.show_snow or section.settings.show_garland or show_wreath
+    assign has_motion = true
+  endif
+
+  assign hero_class = 'section section--page-width disable-section-top-offset holiday-hero spacing-style'
+  if section.settings.background_color != blank
+    assign hero_class = hero_class | append: ' color-custom-' | append: section.id
+  endif
+  if section.settings.media_position == 'left'
+    assign hero_class = hero_class | append: ' holiday-hero--media-left'
+  endif
+  if section.settings.show_garland
+    assign hero_class = hero_class | append: ' holiday-hero--garland'
+  endif
+  if show_wreath
+    assign hero_class = hero_class | append: ' holiday-hero--wreath'
+  endif
+
+  # The tree sits behind the content as a decorative layer.
+  assign show_tree = section.settings.show_tree
+  assign tree_sizes = '(min-width: 750px) 480px, 220px'
+  if show_tree
+    assign hero_class = hero_class | append: ' holiday-hero--tree'
+  endif
+%}
+
+<div
+  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+></div>
+<holiday-hero-component
+  class="{{ hero_class }}"
+  data-holiday-motion="playing"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div
+    class="holiday-hero__glow"
+    aria-hidden="true"
+  ></div>
+
+  {%- if show_tree -%}
+    <div class="holiday-hero__tree">
+      {%- if section.settings.tree_image != blank -%}
+        {{
+          section.settings.tree_image
+          | image_url: width: 900
+          | image_tag:
+            widths: '360, 560, 800',
+            sizes: tree_sizes,
+            class: 'holiday-hero__tree-image',
+            loading: image_loading
+        }}
+      {%- else -%}
+        {%- comment -%} Bundled seasonal artwork until the merchant picks an image. {%- endcomment -%}
+        <img
+          class="holiday-hero__tree-image"
+          src="{{ 'holiday-tree-560.webp' | asset_url }}"
+          srcset="{{ 'holiday-tree-360.webp' | asset_url }} 360w, {{ 'holiday-tree-560.webp' | asset_url }} 560w, {{ 'holiday-tree-800.webp' | asset_url }} 800w"
+          sizes="{{ tree_sizes }}"
+          width="800"
+          height="965"
+          alt=""
+          loading="{{ image_loading }}"
+        >
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="holiday-hero__media">
+    <div class="holiday-hero__frame">
+      {%- if image != blank -%}
+        {{
+          image
+          | image_url: width: 1200
+          | image_tag:
+            widths: '240, 360, 480, 720, 960, 1200',
+            sizes: image_sizes,
+            class: 'holiday-hero__image',
+            loading: image_loading,
+            fetchpriority: image_fetch_priority
+        }}
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'holiday-hero__image holiday-hero__image--placeholder' }}
+      {%- endif -%}
+
+      {%- if show_wreath -%}
+        {% render 'holiday-wreath', uid: section.id, class: 'holiday-hero__wreath' %}
+      {%- endif -%}
+    </div>
+  </div>
+
+  {% content_for 'block', type: '_content-without-appearance', id: 'content' %}
+
+  {%- if section.settings.show_snow -%}
+    {% render 'holiday-snow', count: 36, class: 'holiday-hero__snow' %}
+  {%- endif -%}
+
+  {%- if section.settings.show_garland -%}
+    {% render 'holiday-garland', uid: section.id, class: 'holiday-hero__garland' %}
+  {%- endif -%}
+
+  {%- if has_motion -%}
+    <button
+      type="button"
+      class="holiday-hero__motion-toggle"
+      aria-pressed="false"
+      ref="motionToggle"
+      on:click="/toggleMotion"
+    >
+      <span class="visually-hidden">{{ 'accessibility.pause_animations' | t }}</span>
+      <svg
+        class="holiday-hero__motion-icon holiday-hero__motion-icon--pause"
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/>
+      </svg>
+      <svg
+        class="holiday-hero__motion-icon holiday-hero__motion-icon--play"
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M5 2.8l8.4 5.2L5 13.2z"/>
+      </svg>
+    </button>
+  {%- endif -%}
+</holiday-hero-component>
+
+{% stylesheet %}
+  .holiday-hero {
+    --holiday-garland-height: clamp(64px, 7vw, 120px);
+    --holiday-garland-space: 0px;
+
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    align-items: center;
+    grid-template-areas: 'margin-left media margin-right' 'margin-left content margin-right';
+
+    @media screen and (min-width: 750px) {
+      grid-template-columns:
+        var(--full-page-grid-margin) repeat(2, calc(var(--full-page-grid-central-column-width) / 2))
+        var(--full-page-grid-margin);
+      grid-template-areas: 'margin-left content media margin-right';
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .holiday-hero--media-left {
+      grid-template-areas: 'margin-left media content margin-right';
+    }
+  }
+
+  /* Narrow content columns move a button to the next row instead of breaking its label. */
+  .holiday-hero .media-with-content__content .layout-panel-flex--row:has(:is(.button, .button-secondary, .button-custom)) {
+    flex-wrap: wrap;
+  }
+
+  .holiday-hero .media-with-content__content :is(.button, .button-secondary, .button-custom) {
+    white-space: nowrap;
+  }
+
+  /* The tree is a soft background layer behind the text, so the two-column layout keeps its space. */
+  .holiday-hero > .holiday-hero__tree {
+    grid-area: auto;
+    position: absolute;
+    z-index: 0;
+    inset-inline-start: 0;
+    inset-block-end: calc(var(--holiday-garland-space) * 0.6);
+    block-size: min(62%, 26rem);
+    opacity: 0.32;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, #000 50%, transparent 78%);
+    inset-inline-start: 50%;
+    translate: -50% 0;
+
+    @media screen and (min-width: 750px) {
+      block-size: min(86%, 36rem);
+      opacity: 0.38;
+    }
+
+    /* Desktop keeps the tree at the start edge, fading toward the image column. */
+    @media screen and (min-width: 990px) {
+      inset-inline-start: 0;
+      translate: none;
+      mask-image: linear-gradient(to right, #000 45%, transparent 100%);
+    }
+  }
+
+  :dir(rtl) .holiday-hero > .holiday-hero__tree {
+    @media screen and (max-width: 989px) {
+      translate: 50% 0;
+    }
+  }
+
+  .holiday-hero__tree-image {
+    display: block;
+    inline-size: auto;
+    block-size: 100%;
+    max-inline-size: none;
+  }
+
+  .holiday-hero--tree .media-with-content__content {
+    text-shadow: 0 2px 6px rgb(0 0 0 / var(--opacity-80)), 0 4px 28px rgb(0 0 0 / var(--opacity-90));
+  }
+
+  .holiday-hero--tree .media-with-content__content :is(.button, .button-secondary, .button-custom) {
+    text-shadow: none;
+  }
+
+  .holiday-hero--garland {
+    --holiday-garland-space: calc(var(--holiday-garland-height) * 0.75);
+  }
+
+  .holiday-hero.spacing-style {
+    padding-block-end: calc(var(--padding-block-end) + var(--holiday-garland-space));
+  }
+
+  /* Decorative layers cover the whole padding box instead of the center grid column. */
+  .holiday-hero > :is(.holiday-hero__glow, .holiday-snow, .holiday-garland) {
+    grid-area: auto;
+  }
+
+  .holiday-hero__glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 6% 8%, rgb(177 18 38 / var(--opacity-20)), transparent 36%),
+      radial-gradient(circle at 94% 92%, rgb(24 100 63 / var(--opacity-25)), transparent 38%);
+  }
+
+  .holiday-hero > .holiday-hero__media {
+    grid-area: media;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding-block: var(--padding-2xl) var(--padding-sm);
+
+    @media screen and (min-width: 750px) {
+      padding-block: var(--padding-2xl);
+    }
+  }
+
+  .holiday-hero__snow {
+    z-index: 2;
+  }
+
+  .holiday-hero > .media-with-content__content {
+    grid-area: content;
+    position: relative;
+    z-index: 3;
+    min-width: 0;
+  }
+
+  .holiday-hero .media-with-content__content > .group-block-content {
+    padding-block: var(--padding-lg) var(--padding-2xl);
+
+    @media screen and (min-width: 750px) {
+      padding-block: var(--page-margin);
+      padding-inline: 0 var(--page-margin);
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .holiday-hero--media-left .media-with-content__content > .group-block-content {
+      padding-inline: var(--page-margin) 0;
+    }
+  }
+
+  .holiday-hero__garland {
+    z-index: 4;
+  }
+
+  .holiday-hero__frame {
+    position: relative;
+    inline-size: min(100%, 21rem);
+
+    @media screen and (min-width: 750px) {
+      inline-size: min(100%, 30rem);
+    }
+  }
+
+  /* A soft accent halo behind the image follows the media column in either position. */
+  .holiday-hero__frame::before {
+    content: '';
+    position: absolute;
+    inset: -12%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgb(var(--color-brand-accent-rgb, 201 154 61) / var(--opacity-30)),
+      transparent 62%
+    );
+    pointer-events: none;
+  }
+
+  .holiday-hero__image {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    object-fit: contain;
+  }
+
+  /* The wreath artwork frames a circle at these proportions of its 400 by 440 drawing. */
+  .holiday-hero--wreath .holiday-hero__frame {
+    aspect-ratio: 400 / 440;
+  }
+
+  .holiday-hero--wreath .holiday-hero__image {
+    position: absolute;
+    inset-block-start: 13.1818%;
+    inset-inline-start: 15.5%;
+    inline-size: 69%;
+    block-size: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .holiday-hero__wreath {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .holiday-hero__motion-toggle {
+    position: absolute;
+    z-index: 5;
+    inset-block-start: var(--padding-sm);
+    inset-inline-end: var(--padding-sm);
+    display: grid;
+    place-items: center;
+    inline-size: var(--minimum-touch-target);
+    block-size: var(--minimum-touch-target);
+    padding: 0;
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-30));
+    border-radius: 50%;
+    color: var(--color-foreground);
+    background-color: rgb(var(--color-background-rgb) / var(--opacity-60));
+    cursor: pointer;
+    transition: border-color var(--animation-values);
+  }
+
+  .holiday-hero__motion-toggle:hover {
+    border-color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+  }
+
+  .holiday-hero__motion-icon {
+    inline-size: 16px;
+    block-size: 16px;
+    fill: currentcolor;
+  }
+
+  .holiday-hero__motion-icon--play,
+  .holiday-hero__motion-toggle[aria-pressed='true'] .holiday-hero__motion-icon--pause {
+    display: none;
+  }
+
+  .holiday-hero__motion-toggle[aria-pressed='true'] .holiday-hero__motion-icon--play {
+    display: block;
+  }
+
+  /* The control only works once the component is defined, and has nothing to pause under reduced motion. */
+  holiday-hero-component:not(:defined) .holiday-hero__motion-toggle {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .holiday-hero__motion-toggle {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.holiday_hero",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "t:settings.media_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:options.direction_start"
+        },
+        {
+          "value": "right",
+          "label": "t:options.direction_end"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wreath",
+      "label": "t:settings.show_wreath",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tree",
+      "label": "t:settings.christmas_tree",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "tree_image",
+      "label": "t:settings.image",
+      "visible_if": "{{ section.settings.show_tree }}"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "placeholder": "t:settings.default",
+      "default": "#0b0907"
+    },
+    {
+      "type": "header",
+      "content": "t:names.animations"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_snow",
+      "label": "t:settings.show_snow",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_garland",
+      "label": "t:settings.show_garland",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.holiday_hero",
+      "category": "t:categories.banners",
+      "blocks": {
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 24
+          },
+          "blocks": {
+            "heading": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "t:html_defaults.holiday_hero_heading",
+                "type_preset": "h1"
+              }
+            },
+            "button": {
+              "type": "button",
+              "settings": {
+                "label": "t:text_defaults.shop_now_button_label",
+                "link": "shopify://collections/all"
+              }
+            }
+          },
+          "block_order": ["heading", "button"]
+        }
+      }
+    }
+  ]
+}
+{% endschema %}

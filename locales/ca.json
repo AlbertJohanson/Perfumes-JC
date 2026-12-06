@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "pause_animations": "Posa en pausa les animacions",
     "account": "Compte",
     "active_filters": "Filtres actius:",
     "cart": "Carretó",

@@ -158,6 +158,7 @@
     "navigation": "Navigācija"
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Dāvanas, kas paliek atmiņā</h1>",
     "join_our_email_list": "<h2>Piesakies mūsu e-pastu saņemšanai</h2>",
     "get_exclusive_deals_and_early_access_to_new_products": "<p>Saņem ekskluzīvus piedāvājumus un agrīnu piekļuvi jauniem produktiem.</p>",
     "artistry_in_action": "<p>Mākslinieciskums darbībā </p>",
@@ -215,6 +216,7 @@
     "work_quickly_to_ship": "<p>Mēs rīkosimies ātri, lai nosūtītu tavu pasūtījumu pēc iespējas ātrāk. Kad pasūtījums būs nosūtīts, tu saņemsi e-pastu ar plašāku informāciju. Piegādes laiks atšķiras atkarībā no tavas atrašanās vietas.</p>"
   },
   "info": {
+    "holiday_intro": "Tiek atskaņots vienu reizi apmeklējuma laikā un tiek izlaists apmeklētājiem, kuri samazina kustību. Atlasiet šo sadaļu, lai skatītu priekšskatījumu.",
     "actions_display_style": "Mobilajās ierīcēs vienmēr tiek izmantotas ikonas",
     "applies_on_image_only": "Attiecas tikai uz attēliem",
     "aspect_ratio_adjusted": "Pielāgots dažos izkārtojumos",
@@ -246,6 +248,8 @@
     "show_physical_stores_help": "Rādīt arī tās atrašanās vietas, kas atzīmētas kā fizisks veikals un kurās produkts ir krājumā, pat ja tajās netiek piedāvāta saņemšana."
   },
   "names": {
+    "holiday_intro": "Svētku ievads",
+    "holiday_hero": "Svētku lielais reklāmkarogs",
     "column": "Sleja",
     "product_title": "Produkta nosaukums",
     "custom_liquid": "Pielāgots Liquid",
@@ -691,6 +695,10 @@
     "below_media": "Zem multivides"
   },
   "settings": {
+    "christmas_tree": "Ziemassvētku eglīte",
+    "show_wreath": "Vainags ap attēlu",
+    "show_garland": "Vītne",
+    "show_snow": "Sniegs",
     "accordion": "Izplešams saraksts",
     "account": "Konts",
     "actions_display_style": "Izvēlnes stils",
@@ -1108,6 +1116,8 @@
     "show_physical_stores": "Rādīt fiziskos veikalus"
   },
   "text_defaults": {
+    "holiday_intro_text": "Ziemassvētku vecītis ir klāt ar dāvanām visiem.",
+    "holiday_intro_heading": "Priecīgus svētkus!",
     "accordion_heading": "Izplešama saraksta virsraksts",
     "are_purchases_final_sale": "Vai ir preces, kuras nevar atgriezt?",
     "be_bold": "Esi drosmīgs.",

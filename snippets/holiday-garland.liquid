@@ -1,0 +1,245 @@
+{%- doc -%}
+  Renders a modern decorative garland along the bottom edge of its positioned parent: a
+  fine gold chain draped in swags with glowing bulbs, gold stars where the swags meet, and
+  ornaments hanging at staggered lengths, mostly gold with red and green accents.
+
+  The garland repeats ten swags and crops to the parent width, so it keeps its proportions
+  on every screen. Its height comes from `--holiday-garland-height`. Bulbs and stars
+  twinkle and ornaments sway unless an ancestor sets `data-holiday-motion="paused"` or the
+  visitor prefers reduced motion.
+
+  @param {string} uid - Unique suffix for SVG ids, such as the section id.
+  @param {string} [class] - Additional classes for the garland.
+
+  @example
+  {% render 'holiday-garland', uid: section.id, class: 'holiday-hero__garland' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign id_prefix = 'HolidayGarland-' | append: uid
+  assign light_offsets_x = '43,86,154,197' | split: ','
+  assign light_offsets_y = '41,48,48,41' | split: ','
+  # Ornament per swag: g = gold bauble, r = red bauble, s = gold star, v = green bauble.
+  assign ornament_kinds = 'g,r,s,v,g' | split: ','
+  assign string_lengths = '18,30,24' | split: ','
+-%}
+
+<div
+  class="holiday-garland {{ class }}"
+  aria-hidden="true"
+>
+  <svg
+    class="holiday-garland__svg"
+    viewBox="0 0 2400 120"
+    preserveAspectRatio="xMidYMid slice"
+    focusable="false"
+  >
+    <defs>
+      <path
+        id="{{ id_prefix }}-swags"
+        d="M0 24Q120 66 240 24Q360 66 480 24Q600 66 720 24Q840 66 960 24Q1080 66 1200 24Q1320 66 1440 24Q1560 66 1680 24Q1800 66 1920 24Q2040 66 2160 24Q2280 66 2400 24"
+      />
+      <linearGradient id="{{ id_prefix }}-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff3c4"/>
+        <stop offset="0.35" stop-color="#e0b052"/>
+        <stop offset="0.65" stop-color="#a87a2c"/>
+        <stop offset="1" stop-color="#f7dc8b"/>
+      </linearGradient>
+      <radialGradient id="{{ id_prefix }}-bauble-g" cx="0.35" cy="0.3" r="0.75">
+        <stop offset="0" stop-color="#fff3c4"/>
+        <stop offset="0.5" stop-color="#e0b052"/>
+        <stop offset="1" stop-color="#8a6420"/>
+      </radialGradient>
+      <radialGradient id="{{ id_prefix }}-bauble-r" cx="0.35" cy="0.3" r="0.75">
+        <stop offset="0" stop-color="#ff8a96"/>
+        <stop offset="0.45" stop-color="#d81f3a"/>
+        <stop offset="1" stop-color="#7a0717"/>
+      </radialGradient>
+      <radialGradient id="{{ id_prefix }}-bauble-v" cx="0.35" cy="0.3" r="0.75">
+        <stop offset="0" stop-color="#9be6b3"/>
+        <stop offset="0.5" stop-color="#1f8a52"/>
+        <stop offset="1" stop-color="#0b3a22"/>
+      </radialGradient>
+      <path id="{{ id_prefix }}-star" d="M0 -11L3 -3.5L11 -3.4L4.7 1.6L7 9.4L0 4.8L-7 9.4L-4.7 1.6L-11 -3.4L-3 -3.5Z"/>
+      <path id="{{ id_prefix }}-sparkle" d="M0 -10C1 -3 3 -1 10 0C3 1 1 3 0 10C-1 3 -3 1 -10 0C-3 -1 -1 -3 0 -10Z"/>
+    </defs>
+
+    <g fill="none">
+      <use href="#{{ id_prefix }}-swags" stroke="url(#{{ id_prefix }}-gold)" stroke-width="2.2"/>
+      <use
+        href="#{{ id_prefix }}-swags"
+        stroke="#f7dc8b"
+        stroke-width="3.4"
+        stroke-linecap="round"
+        stroke-dasharray="0.01 9"
+        transform="translate(0 4)"
+        opacity="0.85"
+      />
+    </g>
+
+    {%- for swag in (0..9) -%}
+      {%- liquid
+        assign swag_x = swag | times: 240
+        assign ornament_x = swag_x | plus: 120
+        assign kind_index = swag | modulo: 5
+        assign kind = ornament_kinds[kind_index]
+        assign length_index = swag | modulo: 3
+        assign string_end = string_lengths[length_index] | plus: 49
+        assign ornament_y = string_end | plus: 12
+      -%}
+      <g
+        class="holiday-garland__bauble"
+        style="--i: {{ swag }}; transform-origin: {{ ornament_x }}px 46px;"
+      >
+        <path d="M{{ ornament_x }} 46V{{ string_end }}" stroke="#e0b052" stroke-width="1.2"/>
+        {%- if kind == 's' -%}
+          <use
+            href="#{{ id_prefix }}-star"
+            fill="url(#{{ id_prefix }}-gold)"
+            stroke="#8a6420"
+            stroke-width="0.6"
+            transform="translate({{ ornament_x }} {{ ornament_y }}) scale(1.25)"
+          />
+        {%- else -%}
+          <rect x="{{ ornament_x | minus: 4 }}" y="{{ string_end | minus: 2 }}" width="8" height="5" rx="1.5" fill="url(#{{ id_prefix }}-gold)"/>
+          <circle cx="{{ ornament_x }}" cy="{{ ornament_y }}" r="10" fill="url(#{{ id_prefix }}-bauble-{{ kind }})"/>
+          <path
+            d="M{{ ornament_x | minus: 10 }} {{ ornament_y }}H{{ ornament_x | plus: 10 }}"
+            stroke="#f7dc8b"
+            stroke-width="1"
+            opacity="0.6"
+          />
+          <ellipse cx="{{ ornament_x | minus: 3.5 }}" cy="{{ ornament_y | minus: 4 }}" rx="2.8" ry="1.9" fill="#ffffff" opacity="0.55"/>
+        {%- endif -%}
+      </g>
+
+      {%- for light_x in light_offsets_x -%}
+        {%- liquid
+          assign light_index = swag | times: 4 | plus: forloop.index0
+          assign light_tone = light_index | modulo: 4
+          assign light_cx = swag_x | plus: light_x
+          assign light_cy = light_offsets_y[forloop.index0] | plus: 0
+        -%}
+        <g
+          class="holiday-garland__light holiday-garland__light--{{ light_tone }}"
+          style="--i: {{ light_index }};"
+        >
+          <circle class="holiday-garland__glow" cx="{{ light_cx }}" cy="{{ light_cy }}" r="8"/>
+          <circle class="holiday-garland__bulb" cx="{{ light_cx }}" cy="{{ light_cy }}" r="3"/>
+        </g>
+      {%- endfor -%}
+    {%- endfor -%}
+
+    {%- for star in (0..10) -%}
+      <g transform="translate({{ star | times: 240 }} 24)">
+        <use
+          class="holiday-garland__star"
+          href="#{{ id_prefix }}-sparkle"
+          fill="url(#{{ id_prefix }}-gold)"
+          transform="scale(1.3)"
+          style="--i: {{ star }};"
+        />
+      </g>
+    {%- endfor -%}
+  </svg>
+</div>
+
+{% stylesheet %}
+  .holiday-garland {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: var(--holiday-garland-height, 96px);
+    pointer-events: none;
+  }
+
+  .holiday-garland__svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: hidden;
+  }
+
+  .holiday-garland__light {
+    --holiday-light: #ffe8a3;
+
+    animation: holiday-garland-twinkle 2.4s ease-in-out calc(var(--i) * -0.37s) infinite;
+  }
+
+  .holiday-garland__light--1 {
+    --holiday-light: #f2c35a;
+  }
+
+  .holiday-garland__light--2 {
+    --holiday-light: #fff6dc;
+  }
+
+  .holiday-garland__light--3 {
+    --holiday-light: #e0b052;
+  }
+
+  .holiday-garland__bulb {
+    fill: var(--holiday-light);
+  }
+
+  .holiday-garland__glow {
+    fill: var(--holiday-light);
+    opacity: 0.3;
+  }
+
+  .holiday-garland__bauble {
+    animation: holiday-garland-sway 3.2s ease-in-out calc(var(--i) * -0.6s) infinite alternate;
+  }
+
+  .holiday-garland__star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: holiday-garland-sparkle 2.6s ease-in-out calc(var(--i) * -0.47s) infinite;
+  }
+
+  [data-holiday-motion='paused'] :is(.holiday-garland__light, .holiday-garland__bauble, .holiday-garland__star) {
+    animation-play-state: paused;
+  }
+
+  @keyframes holiday-garland-twinkle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes holiday-garland-sway {
+    from {
+      transform: rotate(-4deg);
+    }
+
+    to {
+      transform: rotate(4deg);
+    }
+  }
+
+  @keyframes holiday-garland-sparkle {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1.3);
+    }
+
+    50% {
+      opacity: 0.45;
+      transform: scale(0.8);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .holiday-garland__light,
+    .holiday-garland__bauble,
+    .holiday-garland__star {
+      animation: none;
+    }
+  }
+{% endstylesheet %}

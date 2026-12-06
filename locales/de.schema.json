@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "holiday_intro": "Festliches Intro",
+    "holiday_hero": "Festlicher Hero",
     "404": "404",
     "custom_section": "Benutzerdefinierter Abschnitt",
     "icon": "Symbol",
@@ -172,6 +174,10 @@
     "disclosures": "Pflichtangaben"
   },
   "settings": {
+    "christmas_tree": "Weihnachtsbaum",
+    "show_wreath": "Kranz um das Bild",
+    "show_garland": "Girlande",
+    "show_snow": "Schneefall",
     "autoplay": "Autoplay",
     "background": "Hintergrund",
     "border_radius": "Eckenradius",
@@ -999,6 +1005,7 @@
     "page_text_color_contrast_info": "Abschnitte mit einer benutzerdefinierten Hintergrundfarbe verwenden diese Textfarbe nur bei ausreichendem Farbkontrast."
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Geschenke, die in Erinnerung bleiben</h1>",
     "share_information_about_your": "<p>Teile Informationen über deine Marke mit deinen Kunden. Beschreibe ein Produkt, mache Ankündigungen oder heiße Kunden in deinem Shop willkommen.</p>",
     "bestseller_h2": "<h2>Bestseller</h2>",
     "bestseller_h3": "<h3>Bestseller</h3>",
@@ -1056,6 +1063,8 @@
     "featured_collection_h3": "<h3>Vorgestellte Kategorie</h3>"
   },
   "text_defaults": {
+    "holiday_intro_text": "Der Weihnachtsmann ist da – mit Geschenken für alle.",
+    "holiday_intro_heading": "Frohe Festtage!",
     "collapsible_row": "Einklappbare Zeile",
     "button_label": "Jetzt einkaufen",
     "heading": "Überschrift",
@@ -1094,6 +1103,7 @@
     "disclosures": "Pflichtangaben"
   },
   "info": {
+    "holiday_intro": "Wird einmal pro Besuch abgespielt und für Besucher mit reduzierter Bewegung übersprungen. Wähle diesen Abschnitt aus, um eine Vorschau zu sehen.",
     "video_alt_text": "Beschreibe das Video für Benutzer von Hilfstechnologien",
     "video_autoplay": "Videos werden standardmäßig stummgeschaltet",
     "video_external": "Verwende eine YouTube- oder Vimeo-URL",

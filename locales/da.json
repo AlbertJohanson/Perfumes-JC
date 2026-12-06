@@ -29,6 +29,7 @@
     "slider_label": "Billedkarrusel"
   },
   "accessibility": {
+    "pause_animations": "Sæt animationer på pause",
     "play_model": "Afspil 3D-model",
     "play_video": "Afspil video",
     "unit_price": "Stykpris",

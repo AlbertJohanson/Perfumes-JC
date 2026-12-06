@@ -158,6 +158,7 @@
     "navigation": "Nabigazioa"
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Gogoratzen diren opariak</h1>",
     "join_our_email_list": "<h2>Batu gure posta-zerrendara</h2>",
     "get_exclusive_deals_and_early_access_to_new_products": "<p>Lortu eskaintza esklusiboak eta aldez aurreko sarbidea produktu berrietara.</p>",
     "artistry_in_action": "<p>Artea ekintzan </p>",
@@ -215,6 +216,7 @@
     "work_quickly_to_ship": "<p>Azkar egingo dugu lan zure eskaera ahalik eta lasterren bidaltzeko. Eskaera bidalitakoan, mezu elektroniko bat jasoko duzu informazio gehiagorekin. Entregatzeko denborak zure kokapenaren araberakoak dira.</p>"
   },
   "info": {
+    "holiday_intro": "Bisita bakoitzean behin erreproduzitzen da, eta mugimendua murrizten duten bisitarientzat saltatu egiten da. Hautatu atal hau aurrebista ikusteko.",
     "actions_display_style": "Gailu mugikorretan beti erabiltzen dira ikonoak",
     "applies_on_image_only": "Irudietan soilik aplikatzen da",
     "aspect_ratio_adjusted": "Diseinu batzuetan doituta",
@@ -246,6 +248,8 @@
     "show_physical_stores_help": "Zerrendatu produktua izakinetan duten eta erakusleiho fisiko gisa markatutako kokapenak ere, bilketa eskaintzen ez badute ere."
   },
   "names": {
+    "holiday_intro": "Gabonetako sarrera",
+    "holiday_hero": "Gabonetako irudi nagusia",
     "column": "Zutabea",
     "product_title": "Produktuaren izenburua",
     "custom_liquid": "Liquid pertsonalizatua",
@@ -691,6 +695,10 @@
     "below_media": "Multimedia-edukiaren azpian"
   },
   "settings": {
+    "christmas_tree": "Gabonetako zuhaitza",
+    "show_wreath": "Koroa irudiaren inguruan",
+    "show_garland": "Girlanda",
+    "show_snow": "Elurra",
     "accordion": "Akordeoia",
     "account": "Kontua",
     "actions_display_style": "Menuaren estiloa",
@@ -1108,6 +1116,8 @@
     "show_physical_stores": "Erakutsi denda fisikoak"
   },
   "text_defaults": {
+    "holiday_intro_text": "Santa hemen da guztientzako opariekin.",
+    "holiday_intro_heading": "Jai zoriontsuak!",
     "accordion_heading": "Akordeoiaren izenburua",
     "are_purchases_final_sale": "Erosketaren bat behin betiko salmenta al da?",
     "be_bold": "Izan ausarta.",

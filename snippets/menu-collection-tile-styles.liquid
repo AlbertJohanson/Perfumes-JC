@@ -1,0 +1,127 @@
+{%- doc -%}
+  Style owner for menu links shown as collection tiles, used by the desktop mega menu and
+  the menu drawer when the header menu shows collection images. It places each link name
+  above its image, draws a branded tile when a collection has no image yet, and lays the
+  drawer tiles out in as many equal columns as fit, so three sub-collections share one row.
+  Renders no markup.
+
+  @example
+  {% render 'menu-collection-tile-styles' %}
+{%- enddoc -%}
+
+{% stylesheet %}
+  /* Scoped under each menu container so these rules outrank the theme's default collection-image rules. */
+  .mega-menu .mega-menu__grid .mega-menu__list.mega-menu__list--collection-images,
+  .menu-drawer-container .menu-drawer__menu.menu-drawer__menu--grid {
+    --menu-tile-radius: var(--menu-image-border-radius, 12px);
+    --menu-tile-placeholder: radial-gradient(
+        circle at 72% 28%,
+        rgb(var(--color-brand-accent-rgb, 201 154 61) / var(--opacity-40)),
+        transparent 58%
+      ),
+      linear-gradient(150deg, #2a231b, #0b0907);
+  }
+
+  /* Desktop mega menu tiles */
+  .mega-menu .mega-menu__grid .mega-menu__list.mega-menu__list--collection-images {
+    .mega-menu__column > div > .mega-menu__link {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      align-items: stretch;
+      gap: var(--gap-xs);
+      min-width: 0;
+      padding: var(--padding-xs) 0 0;
+      font-family: var(--font-heading--family);
+      font-style: var(--font-heading--style);
+      font-weight: var(--font-heading--weight);
+      font-size: var(--font-size--xl);
+      line-height: 1.1;
+    }
+
+    .mega-menu__link-image,
+    .mega-menu__column > div > .mega-menu__link:not(:has(.mega-menu__link-image))::before {
+      display: block;
+      inline-size: 100%;
+      aspect-ratio: 4 / 3;
+      margin: 0;
+      border-radius: var(--menu-tile-radius);
+    }
+
+    .mega-menu__column > div > .mega-menu__link:not(:has(.mega-menu__link-image))::before {
+      content: '';
+      background: var(--menu-tile-placeholder);
+      opacity: 1;
+    }
+
+    .mega-menu__column > div > .mega-menu__link .wrap-text::after {
+      content: '\2192';
+      display: inline-block;
+      margin-inline-start: 0.35em;
+      color: var(--color-brand-accent, currentcolor);
+      opacity: 0;
+      transform: translateX(-0.25em);
+    }
+
+    .mega-menu__column > div > .mega-menu__link:is(:hover, :focus-visible) .wrap-text::after {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .mega-menu__link-image,
+      .mega-menu__column > div > .mega-menu__link::before,
+      .mega-menu__column > div > .mega-menu__link .wrap-text::after {
+        transition:
+          transform var(--animation-speed-slow) var(--animation-timing-hover),
+          box-shadow var(--animation-speed-slow) var(--animation-timing-hover),
+          opacity var(--animation-speed-slow) var(--animation-timing-hover);
+      }
+
+      .mega-menu__column > div > .mega-menu__link:hover .mega-menu__link-image,
+      .mega-menu__column > div > .mega-menu__link:hover::before {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgb(0 0 0 / var(--opacity-20));
+      }
+    }
+  }
+
+  /* Drawer tiles */
+  .menu-drawer-container .menu-drawer__menu.menu-drawer__menu--grid {
+    grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
+    gap: var(--gap-sm);
+
+    .menu-drawer__menu-item.menu-drawer__menu-item--child {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      align-items: stretch;
+      gap: var(--gap-xs);
+      min-width: 0;
+      padding: 0;
+    }
+
+    .menu-drawer__link-image,
+    .menu-drawer__menu-item--child:not(:has(> .menu-drawer__link-image))::before {
+      display: block;
+      inline-size: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--menu-tile-radius);
+      object-fit: cover;
+    }
+
+    .menu-drawer__menu-item--child:not(:has(> .menu-drawer__link-image))::before {
+      content: '';
+      background: var(--menu-tile-placeholder);
+      opacity: 1;
+    }
+
+    .menu-drawer__menu-item--child .menu-drawer__menu-item-text {
+      font-family: var(--font-heading--family);
+      font-style: var(--font-heading--style);
+      font-weight: var(--font-heading--weight);
+      font-size: var(--font-size--lg);
+      line-height: 1.1;
+    }
+  }
+{% endstylesheet %}

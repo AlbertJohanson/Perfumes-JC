@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "pause_animations": "Призупинити анімацію",
     "account": "Обліковий запис",
     "active_filters": "Активні фільтри:",
     "cart": "Кошик",

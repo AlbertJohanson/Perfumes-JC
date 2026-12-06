@@ -158,6 +158,7 @@
     "navigation": "নেভিগেশন"
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>মনে রাখার মতো উপহার</h1>",
     "join_our_email_list": "<h2>আমাদের ইমেইল লিস্টে যোগ দিন</h2>",
     "get_exclusive_deals_and_early_access_to_new_products": "<p>এক্সক্লুসিভ ডিল পান এবং নতুন পণ্যের আর্লি অ্যাক্সেস পান।</p>",
     "artistry_in_action": "<p>কার্যক্ষেত্রে শৈল্পিকতা </p>",
@@ -215,6 +216,7 @@
     "work_quickly_to_ship": "<p>যত তাড়াতাড়ি সম্ভব আপনার অর্ডার শিপ করতে আমরা দ্রুত কাজ করব। আপনার অর্ডার শিপ করা হলে, আপনি আরও বিস্তারিত তথ্য সহ একটি ইমেইল পাবেন। আপনার লোকেশনের ওপর ভিত্তি করে ডেলিভারির সময় ভিন্ন হতে পারে।</p>"
   },
   "info": {
+    "holiday_intro": "প্রতিটি ভিজিটে একবার চলে এবং যারা মোশন কমিয়েছেন তাদের জন্য বাদ দেওয়া হয়। প্রিভিউ করতে এই সেকশনটি সিলেক্ট করুন।",
     "actions_display_style": "মোবাইলে সবসময় আইকন ব্যবহৃত হয়",
     "applies_on_image_only": "শুধুমাত্র ছবির ক্ষেত্রে প্রযোজ্য",
     "aspect_ratio_adjusted": "কিছু লেআউটে অ্যাডজাস্ট করা হয়েছে",
@@ -246,6 +248,8 @@
     "show_physical_stores_help": "পিকআপ অফার না করলেও, ফিজিক্যাল স্টোরফ্রন্ট হিসেবে চিহ্নিত এবং পণ্যটি স্টকে আছে এমন লোকেশনগুলোও তালিকাভুক্ত করুন।"
   },
   "names": {
+    "holiday_intro": "ছুটির ইন্ট্রো",
+    "holiday_hero": "ছুটির হিরো",
     "column": "কলাম",
     "product_title": "পণ্যের শিরোনাম",
     "custom_liquid": "Custom Liquid",
@@ -691,6 +695,10 @@
     "below_media": "মিডিয়ার নিচে"
   },
   "settings": {
+    "christmas_tree": "ক্রিসমাস ট্রি",
+    "show_wreath": "ছবির চারপাশে বৃত্তাকার মালা",
+    "show_garland": "ঝুলন্ত মালা",
+    "show_snow": "তুষারপাত",
     "accordion": "অ্যাকর্ডিয়ন",
     "account": "অ্যাকাউন্ট",
     "actions_display_style": "মেনুর স্টাইল",
@@ -1108,6 +1116,8 @@
     "show_physical_stores": "ফিজিক্যাল স্টোর দেখান"
   },
   "text_defaults": {
+    "holiday_intro_text": "সান্তা সবার জন্য উপহার নিয়ে এসেছে।",
+    "holiday_intro_heading": "শুভ ছুটির দিন!",
     "accordion_heading": "অ্যাকর্ডিয়ন হেডিং",
     "are_purchases_final_sale": "যেকোনো কেনাকাটা কি ফাইনাল সেল?",
     "be_bold": "সাহসী হোন।",

@@ -1,0 +1,231 @@
+{%- doc -%}
+  Renders a decorative Santa illustration standing beside a sack of perfume gifts and
+  offering a perfume bottle. Drawn on a 400 by 480 grid with the sack mouth centered near
+  105, 172, so callers can launch gifts from that point. The figure bobs, the offering
+  arm sways, the hat pompom swings, and the eyes blink; motion stops for visitors who
+  prefer reduced motion.
+
+  @param {string} uid - Unique suffix for SVG ids, such as the section id.
+
+  @example
+  {% render 'holiday-santa', uid: section.id %}
+{%- enddoc -%}
+
+{%- assign id_prefix = 'HolidaySanta-' | append: uid -%}
+
+<svg
+  class="holiday-santa"
+  viewBox="0 0 400 480"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id="{{ id_prefix }}-coat" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ec3346"/>
+      <stop offset="1" stop-color="#a30e24"/>
+    </linearGradient>
+    <radialGradient id="{{ id_prefix }}-skin" cx="0.45" cy="0.4" r="0.65">
+      <stop offset="0" stop-color="#fbdcbf"/>
+      <stop offset="1" stop-color="#eab18a"/>
+    </radialGradient>
+    <linearGradient id="{{ id_prefix }}-sack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2b56c"/>
+      <stop offset="1" stop-color="#9a672b"/>
+    </linearGradient>
+    <linearGradient id="{{ id_prefix }}-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0b5"/>
+      <stop offset="0.5" stop-color="#e0b052"/>
+      <stop offset="1" stop-color="#9a6d22"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="215" cy="462" rx="178" ry="14" fill="#000000" opacity="0.35"/>
+
+  <g class="holiday-santa__figure">
+    <g class="holiday-santa__sack">
+      <path d="M64 176C30 226 22 336 50 396C66 430 146 436 166 400C192 344 180 230 146 176Z" fill="url(#{{ id_prefix }}-sack)"/>
+      <path d="M74 236C78 296 76 352 88 404M124 222C130 286 136 344 134 414" fill="none" stroke="#8a5a26" stroke-width="2.5" opacity="0.45"/>
+      <circle cx="106" cy="312" r="26" fill="#151311" stroke="url(#{{ id_prefix }}-gold)" stroke-width="3"/>
+      <text
+        x="106"
+        y="321"
+        text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="24"
+        font-weight="700"
+        fill="url(#{{ id_prefix }}-gold)"
+      >
+        JC
+      </text>
+      <ellipse cx="105" cy="172" rx="48" ry="15" fill="#4a2d10"/>
+      <g transform="rotate(14 130 150)">
+        <rect x="114" y="134" width="32" height="32" rx="3" fill="#c8102e"/>
+        <rect x="126" y="134" width="7" height="32" fill="url(#{{ id_prefix }}-gold)"/>
+      </g>
+      <g transform="rotate(-10 94 150)">
+        <rect x="82" y="128" width="24" height="44" rx="5" fill="#151311" stroke="url(#{{ id_prefix }}-gold)" stroke-width="2"/>
+        <rect x="87" y="114" width="14" height="14" rx="2" fill="url(#{{ id_prefix }}-gold)"/>
+      </g>
+      <path d="M57 172Q105 204 153 172Q105 190 57 172Z" fill="#c48d43"/>
+      <path d="M60 190C84 202 128 202 150 190" fill="none" stroke="url(#{{ id_prefix }}-gold)" stroke-width="5" stroke-linecap="round"/>
+    </g>
+
+    <g class="holiday-santa__legs">
+      <rect x="182" y="404" width="34" height="30" fill="#8f0c1f"/>
+      <rect x="246" y="404" width="34" height="30" fill="#8f0c1f"/>
+      <rect x="176" y="424" width="46" height="14" rx="7" fill="#f8f4ec"/>
+      <rect x="240" y="424" width="46" height="14" rx="7" fill="#f8f4ec"/>
+      <path d="M178 436h42v14a8 8 0 0 1-8 8h-48a10 10 0 0 1-2-20z" fill="#141210"/>
+      <path d="M242 436h42l16 2a10 10 0 0 1-2 20h-48a8 8 0 0 1-8-8z" fill="#141210"/>
+    </g>
+
+    <g class="holiday-santa__body">
+      <path d="M168 250C186 232 276 232 294 250C320 286 328 346 314 394L148 394C134 346 142 286 168 250Z" fill="url(#{{ id_prefix }}-coat)"/>
+      <path d="M294 250C320 286 328 346 314 394L290 394C302 346 298 292 278 258Z" fill="#7d0a1b" opacity="0.35"/>
+      <rect x="221" y="244" width="20" height="148" rx="10" fill="#f8f4ec"/>
+      <path d="M146 320C190 332 272 332 316 320L318 348C274 360 188 360 144 348Z" fill="#1d1a17"/>
+      <rect x="211" y="322" width="40" height="32" rx="5" fill="none" stroke="url(#{{ id_prefix }}-gold)" stroke-width="6"/>
+      <rect x="229" y="331" width="4" height="14" rx="2" fill="url(#{{ id_prefix }}-gold)"/>
+      <path d="M142 382C186 400 276 400 320 382L322 406C278 426 184 426 140 406Z" fill="#f8f4ec"/>
+      <path d="M144 404C188 422 274 422 318 404" fill="none" stroke="#ddd5c7" stroke-width="3"/>
+    </g>
+
+    <g class="holiday-santa__arm holiday-santa__arm--sack">
+      <path d="M180 256C164 238 154 218 150 200L176 190C180 208 190 226 202 240Z" fill="url(#{{ id_prefix }}-coat)"/>
+      <rect x="142" y="186" width="36" height="15" rx="7.5" fill="#f8f4ec" transform="rotate(-24 160 193)"/>
+      <circle cx="150" cy="182" r="14" fill="#1d1a17"/>
+    </g>
+
+    <g class="holiday-santa__head">
+      <circle cx="190" cy="182" r="10" fill="#eab18a"/>
+      <circle cx="270" cy="182" r="10" fill="#eab18a"/>
+      <circle cx="230" cy="174" r="42" fill="url(#{{ id_prefix }}-skin)"/>
+      <circle cx="208" cy="188" r="11" fill="#f08a83" opacity="0.55"/>
+      <circle cx="252" cy="188" r="11" fill="#f08a83" opacity="0.55"/>
+      <g class="holiday-santa__eyes">
+        <ellipse cx="214" cy="171" rx="4.5" ry="5.5" fill="#2b1a12"/>
+        <ellipse cx="246" cy="171" rx="4.5" ry="5.5" fill="#2b1a12"/>
+        <circle cx="215.6" cy="169" r="1.6" fill="#ffffff"/>
+        <circle cx="247.6" cy="169" r="1.6" fill="#ffffff"/>
+      </g>
+      <path d="M205 163q10-7 21-1M234 162q11-6 21 1" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+      <path d="M186 182C180 228 196 268 230 286C264 268 280 228 274 182C266 208 250 220 230 220C210 220 194 208 186 182Z" fill="#fbf8f3"/>
+      <circle cx="193" cy="222" r="15" fill="#fbf8f3"/>
+      <circle cx="205" cy="250" r="16" fill="#fbf8f3"/>
+      <circle cx="230" cy="266" r="19" fill="#fbf8f3"/>
+      <circle cx="255" cy="250" r="16" fill="#fbf8f3"/>
+      <circle cx="267" cy="222" r="15" fill="#fbf8f3"/>
+      <path d="M262 236C258 256 246 270 232 280" fill="none" stroke="#e5ddd0" stroke-width="3" stroke-linecap="round"/>
+      <path d="M219 212Q230 226 241 212Z" fill="#8e2430"/>
+      <path d="M230 200C218 190 194 190 186 206C200 212 216 212 230 206Z" fill="#ffffff" stroke="#e5ddd0" stroke-width="1.2"/>
+      <path d="M230 200C242 190 266 190 274 206C260 212 244 212 230 206Z" fill="#ffffff" stroke="#e5ddd0" stroke-width="1.2"/>
+      <circle cx="230" cy="186" r="10" fill="#ec8f80"/>
+      <circle cx="226.5" cy="182.5" r="3" fill="#ffffff" opacity="0.5"/>
+    </g>
+
+    <g class="holiday-santa__hat">
+      <path d="M190 142C190 100 220 74 254 74C290 74 318 98 332 134C322 130 312 130 304 134C296 116 284 106 270 104C276 116 278 130 272 144Z" fill="url(#{{ id_prefix }}-coat)"/>
+      <path d="M184 144C204 130 256 130 276 144L278 164C256 154 204 154 182 164Z" fill="#f8f4ec"/>
+      <path d="M186 158C206 148 254 148 276 158" fill="none" stroke="#ddd5c7" stroke-width="3"/>
+      <g class="holiday-santa__pompom">
+        <circle cx="334" cy="140" r="15" fill="#f8f4ec"/>
+        <circle cx="338" cy="144" r="8" fill="#e5ddd0" opacity="0.7"/>
+      </g>
+    </g>
+
+    <g class="holiday-santa__arm holiday-santa__arm--offer">
+      <path d="M282 254C306 240 334 230 352 228L358 258C338 260 314 270 296 286Z" fill="url(#{{ id_prefix }}-coat)"/>
+      <rect x="342" y="222" width="16" height="40" rx="8" fill="#f8f4ec" transform="rotate(-8 350 242)"/>
+      <ellipse cx="370" cy="240" rx="16" ry="14" fill="#1d1a17"/>
+      <ellipse cx="363" cy="228" rx="6" ry="9" fill="#1d1a17" transform="rotate(-30 363 228)"/>
+      <rect x="356" y="186" width="30" height="42" rx="6" fill="#151311" stroke="url(#{{ id_prefix }}-gold)" stroke-width="2"/>
+      <rect x="364" y="172" width="14" height="14" rx="2" fill="url(#{{ id_prefix }}-gold)"/>
+      <text
+        x="371"
+        y="214"
+        text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="13"
+        font-weight="700"
+        fill="url(#{{ id_prefix }}-gold)"
+      >
+        JC
+      </text>
+      <path d="M371 186C367 179 357 178 357 184C357 189 365 189 371 186ZM371 186C375 179 385 178 385 184C385 189 377 189 371 186Z" fill="#d8233f"/>
+    </g>
+  </g>
+</svg>
+
+{% stylesheet %}
+  .holiday-santa {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  /* Transform origins are in the artwork's user units. */
+  .holiday-santa__figure {
+    transform-origin: 215px 460px;
+    animation: holiday-santa-bob 1.4s ease-in-out 1s infinite alternate;
+  }
+
+  .holiday-santa__arm--offer {
+    transform-origin: 290px 262px;
+    animation: holiday-santa-offer 0.9s ease-in-out 0.9s infinite alternate;
+  }
+
+  .holiday-santa__pompom {
+    transform-origin: 318px 128px;
+    animation: holiday-santa-swing 0.8s ease-in-out infinite alternate;
+  }
+
+  .holiday-santa__eyes {
+    transform-origin: 230px 171px;
+    animation: holiday-santa-blink 3.2s ease-in-out 1.6s infinite;
+  }
+
+  @keyframes holiday-santa-bob {
+    to {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes holiday-santa-offer {
+    from {
+      transform: rotate(-7deg);
+    }
+
+    to {
+      transform: rotate(3deg);
+    }
+  }
+
+  @keyframes holiday-santa-swing {
+    from {
+      transform: rotate(-10deg);
+    }
+
+    to {
+      transform: rotate(8deg);
+    }
+  }
+
+  @keyframes holiday-santa-blink {
+    0%,
+    92%,
+    100% {
+      transform: scaleY(1);
+    }
+
+    96% {
+      transform: scaleY(0.1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .holiday-santa :is(.holiday-santa__figure, .holiday-santa__arm--offer, .holiday-santa__pompom, .holiday-santa__eyes) {
+      animation: none;
+    }
+  }
+{% endstylesheet %}

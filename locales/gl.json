@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "pause_animations": "Pausar as animacións",
     "account": "Conta",
     "active_filters": "Filtros activos:",
     "cart": "Carro",

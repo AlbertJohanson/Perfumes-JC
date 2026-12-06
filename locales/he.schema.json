@@ -158,6 +158,7 @@
     "navigation": "ניווט"
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>מתנות שזוכרים</h1>",
     "join_our_email_list": "<h2>הצטרף לרשימת הדיוור שלנו</h2>",
     "get_exclusive_deals_and_early_access_to_new_products": "<p>קבל מבצעים בלעדיים וגישה מוקדמת למוצרים חדשים.</p>",
     "artistry_in_action": "<p>אומנות בפעולה </p>",
@@ -215,6 +216,7 @@
     "work_quickly_to_ship": "<p>נעבוד מהר כדי לשלוח את ההזמנה שלך בהקדם האפשרי. לאחר שההזמנה שלך תישלח, תקבל דוא&quot;ל עם מידע נוסף. זמני האספקה משתנים בהתאם למיקומך.</p>"
   },
   "info": {
+    "holiday_intro": "מוצג פעם אחת בכל ביקור ומדולג עבור מבקרים שמפחיתים תנועה. בחרו את הקטע הזה כדי לראות תצוגה מקדימה.",
     "actions_display_style": "תמיד נעשה שימוש בסמלים בנייד",
     "applies_on_image_only": "חל על תמונות בלבד",
     "aspect_ratio_adjusted": "מותאם בחלק מהפריסות",
@@ -246,6 +248,8 @@
     "show_physical_stores_help": "הצג גם מיקומים המסומנים כחזית חנות פיזית שהמוצר זמין בהם במלאי, גם כאשר הם לא מציעים איסוף."
   },
   "names": {
+    "holiday_intro": "פתיח חגיגי",
+    "holiday_hero": "Hero חגיגי",
     "column": "עמודה",
     "product_title": "כותרת מוצר",
     "custom_liquid": "Custom Liquid",
@@ -691,6 +695,10 @@
     "direction_top_start": "למעלה, התחלה"
   },
   "settings": {
+    "christmas_tree": "עץ חג המולד",
+    "show_wreath": "זר מסביב לתמונה",
+    "show_garland": "שרשרת קישוט",
+    "show_snow": "שלג יורד",
     "accordion": "אקורדיון",
     "account": "חשבון",
     "actions_display_style": "סגנון תפריט",
@@ -1108,6 +1116,8 @@
     "show_physical_stores": "הצגת חנויות פיזיות"
   },
   "text_defaults": {
+    "holiday_intro_text": "סנטה הגיע עם מתנות לכולם.",
+    "holiday_intro_heading": "חג שמח!",
     "accordion_heading": "כותרת אקורדיון",
     "are_purchases_final_sale": "האם יש רכישות שהן מכירה סופית?",
     "be_bold": "להיות נועזים.",

@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "holiday_intro": "Feestelijke intro",
+    "holiday_hero": "Feestelijke hero",
     "404": "404",
     "custom_section": "Aangepaste sectie",
     "icon": "Pictogram",
@@ -172,6 +174,10 @@
     "disclosures": "Toelichtingen"
   },
   "settings": {
+    "christmas_tree": "Kerstboom",
+    "show_wreath": "Krans rond afbeelding",
+    "show_garland": "Slinger",
+    "show_snow": "Sneeuwval",
     "autoplay": "Automatisch afspelen",
     "background": "Achtergrond",
     "border_radius": "Hoekradius",
@@ -999,6 +1005,7 @@
     "page_text_color_contrast_info": "Secties met een aangepaste achtergrondkleur gebruiken deze tekstkleur alleen als er voldoende kleurcontrast is."
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Cadeaus om nooit te vergeten</h1>",
     "share_information_about_your": "<p>Deel informatie over je merk met je klanten. Beschrijf een product, doe aankondigingen of heet klanten welkom in je winkel.</p>",
     "bestseller_h2": "<h2>Bestsellers</h2>",
     "bestseller_h3": "<h3>Bestsellers</h3>",
@@ -1056,6 +1063,8 @@
     "featured_collection_h3": "<h3>Uitgelichte collectie</h3>"
   },
   "text_defaults": {
+    "holiday_intro_text": "De kerstman is er met cadeaus voor iedereen.",
+    "holiday_intro_heading": "Fijne feestdagen!",
     "collapsible_row": "Inklapbare rij",
     "button_label": "Shop nu",
     "heading": "Kop",
@@ -1094,6 +1103,7 @@
     "disclosures": "Toelichtingen"
   },
   "info": {
+    "holiday_intro": "Wordt één keer per bezoek afgespeeld en overgeslagen voor bezoekers die beweging beperken. Selecteer deze sectie om een voorbeeld te bekijken.",
     "carousel_layout_on_mobile": "Op mobiel wordt altijd een carrousel gebruikt",
     "video_alt_text": "Beschrijf de video voor gebruikers van ondersteunende technologie",
     "video_autoplay": "Video's worden standaard gedempt",

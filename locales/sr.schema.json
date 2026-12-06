@@ -158,6 +158,7 @@
     "navigation": "Navigacija"
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Pokloni koji se pamte</h1>",
     "join_our_email_list": "<h2>Pridružite se našoj imejl listi</h2>",
     "get_exclusive_deals_and_early_access_to_new_products": "<p>Dobijajte ekskluzivne ponude i rani pristup novim proizvodima.</p>",
     "artistry_in_action": "<p>Umetnost na delu </p>",
@@ -215,6 +216,7 @@
     "work_quickly_to_ship": "<p>Radićemo brzo da bismo poslali vašu porudžbinu što je pre moguće. Kada porudžbina bude poslata, dobićete imejl sa daljim informacijama. Vreme isporuke se razlikuje u zavisnosti od vaše lokacije.</p>"
   },
   "info": {
+    "holiday_intro": "Prikazuje se jednom po poseti i preskače se za posetioce koji smanjuju pokrete. Izaberite ovaj odeljak da biste ga pregledali.",
     "actions_display_style": "Ikonice se uvek koriste na mobilnom uređaju",
     "applies_on_image_only": "Primenjuje se samo na slike",
     "aspect_ratio_adjusted": "Prilagođeno u nekim rasporedima",
@@ -246,6 +248,8 @@
     "show_physical_stores_help": "Navedite i lokacije označene kao fizički izlog koje imaju proizvod na zalihama, čak i kada ne nude preuzimanje."
   },
   "names": {
+    "holiday_intro": "Praznični uvod",
+    "holiday_hero": "Praznični glavni baner",
     "column": "Kolona",
     "product_title": "Naziv proizvoda",
     "custom_liquid": "Prilagođeni Liquid",
@@ -691,6 +695,10 @@
     "below_media": "Ispod medija"
   },
   "settings": {
+    "christmas_tree": "Novogodišnja jelka",
+    "show_wreath": "Venac oko slike",
+    "show_garland": "Girlanda",
+    "show_snow": "Sneg",
     "accordion": "Harmonika",
     "account": "Nalog",
     "actions_display_style": "Stil menija",
@@ -1108,6 +1116,8 @@
     "show_physical_stores": "Prikaži fizičke prodavnice"
   },
   "text_defaults": {
+    "holiday_intro_text": "Deda Mraz je stigao sa poklonima za sve.",
+    "holiday_intro_heading": "Srećni praznici!",
     "accordion_heading": "Naslov harmonike",
     "are_purchases_final_sale": "Da li su neke kupovine konačne?",
     "be_bold": "Budite odvažni.",

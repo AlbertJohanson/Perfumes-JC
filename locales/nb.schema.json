@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "holiday_intro": "Høytidsintro",
+    "holiday_hero": "Høytids-hero",
     "404": "404",
     "colors": "Fargepalett",
     "custom_section": "Egendefinert seksjon",
@@ -172,6 +174,10 @@
     "disclosures": "Opplysninger"
   },
   "settings": {
+    "christmas_tree": "Juletre",
+    "show_wreath": "Krans rundt bildet",
+    "show_garland": "Girlander",
+    "show_snow": "Snøfall",
     "alignment": "Justering",
     "autoplay": "Autospill",
     "background": "Bakgrunn",
@@ -999,6 +1005,7 @@
     "page_text_color_contrast_info": "Seksjoner med en egendefinert bakgrunnsfarge bruker bare denne tekstfargen når det er tilstrekkelig fargekontrast."
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Gaver som blir husket</h1>",
     "share_information_about_your": "<p>Del informasjon om merkevaren din med kundene. Beskriv et produkt, kom med kunngjøringer eller ønsk kundene velkommen til butikken.</p>",
     "bestseller_h2": "<h2>Bestselgere</h2>",
     "bestseller_h3": "<h3>Bestselgere</h3>",
@@ -1056,6 +1063,8 @@
     "featured_collection_h3": "<h3>Utvalgt samling</h3>"
   },
   "text_defaults": {
+    "holiday_intro_text": "Julenissen er her med gaver til alle.",
+    "holiday_intro_heading": "God høytid!",
     "button_label": "Handle nå",
     "collapsible_row": "Sammenleggbar rad",
     "heading": "Overskrift",
@@ -1094,6 +1103,7 @@
     "disclosures": "Opplysninger"
   },
   "info": {
+    "holiday_intro": "Spilles av én gang per besøk og hoppes over for besøkende som reduserer bevegelse. Velg denne delen for å forhåndsvise den.",
     "carousel_layout_on_mobile": "Karusell brukes alltid på mobil",
     "video_alt_text": "Beskriv videoen for brukere av hjelpeteknologi",
     "video_autoplay": "Videoer dempes som standard",

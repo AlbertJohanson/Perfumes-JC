@@ -158,6 +158,7 @@
     "navigation": "نیویگیشن"
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>یادگار تحفے</h1>",
     "join_our_email_list": "<h2>ہماری ای میل لسٹ میں شامل ہوں</h2>",
     "get_exclusive_deals_and_early_access_to_new_products": "<p>نئی پروڈکٹ پر خصوصی ڈیل اور ابتدائی رسائی حاصل کریں۔</p>",
     "artistry_in_action": "<p>فنکاری عملی شکل میں </p>",
@@ -215,6 +216,7 @@
     "work_quickly_to_ship": "<p>ہم جلد از جلد آپ کا آرڈر شپ کرنے کے لیے تیزی سے کام کریں گے۔ آپ کا آرڈر شپ ہونے کے بعد، آپ کو مزید معلومات کے ساتھ ایک ای میل موصول ہوگی۔ آپ کے مقام کے لحاظ سے ترسیل کے اوقات مختلف ہو سکتے ہیں۔</p>"
   },
   "info": {
+    "holiday_intro": "ہر وزٹ میں ایک بار چلتا ہے اور حرکت کم کرنے والے وزیٹرز کے لیے چھوڑ دیا جاتا ہے۔ پیش منظر کے لیے یہ سیکشن منتخب کریں۔",
     "actions_display_style": "موبائل پر ہمیشہ آئیکن استعمال ہوتے ہیں",
     "applies_on_image_only": "صرف تصاویر پر لاگو ہوتا ہے",
     "aspect_ratio_adjusted": "کچھ لے آؤٹ میں ایڈجسٹ کیا گیا",
@@ -246,6 +248,8 @@
     "show_physical_stores_help": "ایسی لوکیشن کو بھی فہرست میں شامل کریں جو فزیکل اسٹور فرنٹ کے طور پر نشان زد ہیں اور جہاں پروڈکٹ اسٹاک میں موجود ہے، چاہے وہ پک اپ کی سہولت فراہم نہ کرتی ہوں۔"
   },
   "names": {
+    "holiday_intro": "تعطیلات کا تعارف",
+    "holiday_hero": "تعطیلات ہیرو",
     "column": "کالم",
     "product_title": "پروڈکٹ کا ٹائٹل",
     "custom_liquid": "کسٹم Liquid",
@@ -691,6 +695,10 @@
     "below_media": "میڈیا کے نیچے"
   },
   "settings": {
+    "christmas_tree": "کرسمس ٹری",
+    "show_wreath": "تصویر کے گرد پھولوں کا ہار",
+    "show_garland": "آرائشی ہار",
+    "show_snow": "برف باری",
     "accordion": "ایکارڈین",
     "account": "اکاؤنٹ",
     "actions_display_style": "مینو کا اسٹائل",
@@ -1108,6 +1116,8 @@
     "show_physical_stores": "فزیکل اسٹور دکھائیں"
   },
   "text_defaults": {
+    "holiday_intro_text": "سانتا سب کے لیے تحفے لے کر آ گیا ہے۔",
+    "holiday_intro_heading": "تعطیلات مبارک!",
     "accordion_heading": "ایکارڈین کی سرخی",
     "are_purchases_final_sale": "کیا کوئی بھی خریداری حتمی سیل ہے؟",
     "be_bold": "نڈر بنیں۔",

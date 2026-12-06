@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "holiday_intro": "Introduction festive",
+    "holiday_hero": "Bannière principale festive",
     "404": "404",
     "custom_section": "Section personnalisée",
     "icon": "Icône",
@@ -172,6 +174,10 @@
     "disclosures": "Divulgations"
   },
   "settings": {
+    "christmas_tree": "Sapin de Noël",
+    "show_wreath": "Couronne autour de l'image",
+    "show_garland": "Guirlande",
+    "show_snow": "Chute de neige",
     "autoplay": "Lecture automatique",
     "background": "Arrière-plan",
     "border_radius": "Rayon de la bordure",
@@ -999,6 +1005,7 @@
     "page_text_color_contrast_info": "Les sections avec une couleur d’arrière-plan personnalisée utiliseront cette couleur du texte uniquement si le contraste des couleurs est suffisant."
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Des cadeaux inoubliables</h1>",
     "share_information_about_your": "<p>Partagez des informations sur votre marque avec vos clients. Décrivez un produit, faites des annonces ou accueillez les clients dans votre boutique.</p>",
     "bestseller_h2": "<h2>Meilleures ventes</h2>",
     "bestseller_h3": "<h3>Meilleures ventes</h3>",
@@ -1056,6 +1063,8 @@
     "featured_collection_h3": "<h3>Collection en vedette</h3>"
   },
   "text_defaults": {
+    "holiday_intro_text": "Le père Noël arrive avec des cadeaux pour tout le monde.",
+    "holiday_intro_heading": "Joyeuses fêtes !",
     "collapsible_row": "Rangée réductible",
     "button_label": "Acheter maintenant",
     "heading": "Titre",
@@ -1094,6 +1103,7 @@
     "disclosures": "Divulgations"
   },
   "info": {
+    "holiday_intro": "Se lance une fois par visite et est ignorée pour les visiteurs qui réduisent les animations. Sélectionnez cette section pour la prévisualiser.",
     "carousel_layout_on_mobile": "Le carrousel est toujours utilisé sur mobile",
     "video_alt_text": "Décrivez la vidéo pour les utilisateurs de technologies d’assistance",
     "video_autoplay": "Les vidéos seront mises en sourdine par défaut",

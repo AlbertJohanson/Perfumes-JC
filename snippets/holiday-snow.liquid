@@ -1,0 +1,109 @@
+{%- doc -%}
+  Renders a decorative snowfall layer that covers its positioned parent.
+
+  Flakes fall with transform-only animations and use a deterministic spread, so the
+  markup stays identical between renders. Motion pauses when an ancestor sets
+  `data-holiday-motion="paused"`, and visitors who prefer reduced motion see still
+  flakes scattered across the layer. Flakes use the active foreground color unless
+  an ancestor sets `--holiday-snow-rgb`.
+
+  @param {number} [count] - Number of flakes, from 8 to 80. Defaults to 36.
+  @param {string} [class] - Additional classes for the layer.
+
+  @example
+  {% render 'holiday-snow', count: 40, class: 'holiday-hero__snow' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign flake_count = count | default: 36 | at_least: 8 | at_most: 80
+-%}
+
+<div
+  class="holiday-snow {{ class }}"
+  aria-hidden="true"
+>
+  {%- for i in (1..flake_count) -%}
+    {%- liquid
+      # Multipliers coprime with the moduli spread the flakes evenly without randomness.
+      assign flake_x = i | times: 37 | modulo: 100
+      assign flake_y = i | times: 53 | modulo: 100
+      assign flake_size = i | times: 7 | modulo: 5 | plus: 2
+      assign flake_duration = i | times: 13 | modulo: 9 | plus: 8
+      assign flake_delay = i | times: 29 | modulo: 17
+      assign flake_drift = i | times: 11 | modulo: 7 | minus: 3 | times: 6
+      assign flake_opacity = i | times: 17 | modulo: 6 | plus: 4
+    -%}
+    <span
+      class="holiday-snow__flake"
+      style="--flake-x: {{ flake_x }}%; --flake-y: {{ flake_y }}%; --flake-size: {{ flake_size }}px; --flake-duration: {{ flake_duration }}s; --flake-delay: -{{ flake_delay }}s; --flake-drift: {{ flake_drift }}px; --flake-opacity: 0.{{ flake_opacity }};"
+    ></span>
+  {%- endfor -%}
+</div>
+
+{% stylesheet %}
+  .holiday-snow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* Each flake is a full-height track, so translating it by 100% carries the flake across the whole layer. */
+  .holiday-snow__flake {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--flake-x);
+    inline-size: var(--flake-size);
+    animation: holiday-snow-fall var(--flake-duration) linear var(--flake-delay) infinite;
+  }
+
+  .holiday-snow__flake::before {
+    content: '';
+    display: block;
+    inline-size: var(--flake-size);
+    block-size: var(--flake-size);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgb(var(--holiday-snow-rgb, var(--color-foreground-rgb)) / 1) 0 45%,
+      rgb(var(--holiday-snow-rgb, var(--color-foreground-rgb)) / 0) 72%
+    );
+    opacity: var(--flake-opacity);
+    animation: holiday-snow-sway calc(var(--flake-duration) / 3) ease-in-out var(--flake-delay) infinite alternate;
+  }
+
+  [data-holiday-motion='paused'] :is(.holiday-snow__flake, .holiday-snow__flake::before) {
+    animation-play-state: paused;
+  }
+
+  @keyframes holiday-snow-fall {
+    from {
+      transform: translateY(calc(var(--flake-size) * -2));
+    }
+
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes holiday-snow-sway {
+    from {
+      transform: translateX(calc(var(--flake-drift) * -1));
+    }
+
+    to {
+      transform: translateX(var(--flake-drift));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .holiday-snow__flake,
+    .holiday-snow__flake::before {
+      animation: none;
+    }
+
+    .holiday-snow__flake {
+      transform: translateY(var(--flake-y));
+    }
+  }
+{% endstylesheet %}

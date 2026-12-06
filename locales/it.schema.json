@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "holiday_intro": "Intro natalizia",
+    "holiday_hero": "Hero natalizio",
     "404": "404",
     "colors": "Palette colori",
     "custom_section": "Sezione personalizzata",
@@ -172,6 +174,10 @@
     "disclosures": "Informative"
   },
   "settings": {
+    "christmas_tree": "Albero di Natale",
+    "show_wreath": "Corona attorno all'immagine",
+    "show_garland": "Ghirlanda",
+    "show_snow": "Neve",
     "alignment": "Allineamento",
     "autoplay": "Riproduzione automatica",
     "background": "Sfondo",
@@ -999,6 +1005,7 @@
     "page_text_color_contrast_info": "Le sezioni con un colore di sfondo personalizzato useranno questo colore del testo solo quando il contrasto cromatico è sufficiente."
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Regali che si ricordano</h1>",
     "share_information_about_your": "<p>Condividi informazioni sul tuo brand con i clienti. Descrivi un prodotto, fai annunci o dai il benvenuto ai clienti nel tuo negozio.</p>",
     "bestseller_h2": "<h2>Bestseller</h2>",
     "bestseller_h3": "<h3>Bestseller</h3>",
@@ -1056,6 +1063,8 @@
     "featured_collection_h3": "<h3>Collezione in primo piano</h3>"
   },
   "text_defaults": {
+    "holiday_intro_text": "Babbo Natale è arrivato con regali per tutti.",
+    "holiday_intro_heading": "Buone feste!",
     "button_label": "Acquista ora",
     "collapsible_row": "Riga comprimibile",
     "heading": "Intestazione",
@@ -1094,6 +1103,7 @@
     "disclosures": "Informative"
   },
   "info": {
+    "holiday_intro": "Viene riprodotta una volta per visita e saltata per i visitatori che riducono il movimento. Seleziona questa sezione per visualizzarne l'anteprima.",
     "carousel_layout_on_mobile": "Sui dispositivi mobili viene sempre utilizzato il carosello.",
     "video_alt_text": "Descrivi il video per gli utenti di tecnologie assistive",
     "video_autoplay": "I video saranno senza audio per impostazione predefinita",

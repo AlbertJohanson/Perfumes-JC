@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "holiday_intro": "节日开场动画",
+    "holiday_hero": "节日主推",
     "404": "404",
     "colors": "调色板",
     "custom_section": "自定义分区",
@@ -172,6 +174,10 @@
     "disclosures": "披露信息"
   },
   "settings": {
+    "christmas_tree": "圣诞树",
+    "show_wreath": "图片周围的花环",
+    "show_garland": "装饰彩带",
+    "show_snow": "飘雪",
     "alignment": "对齐方式",
     "autoplay": "自动播放",
     "background": "背景",
@@ -999,6 +1005,7 @@
     "page_text_color_contrast_info": "具有自定义背景色的分区仅在颜色对比度足够时才会使用此文本颜色。"
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>令人难忘的礼物</h1>",
     "share_information_about_your": "<p>与您的客户分享有关您品牌的信息。描述产品、发布公告或欢迎客户光临您的商店。</p>",
     "bestseller_h2": "<h2>热销产品</h2>",
     "bestseller_h3": "<h3>热销产品</h3>",
@@ -1056,6 +1063,8 @@
     "featured_collection_h3": "<h3>特色系列</h3>"
   },
   "text_defaults": {
+    "holiday_intro_text": "圣诞老人带着礼物来看大家啦。",
+    "holiday_intro_heading": "节日快乐！",
     "button_label": "立即购买",
     "collapsible_row": "可折叠行",
     "heading": "标题",
@@ -1094,6 +1103,7 @@
     "disclosures": "披露信息"
   },
   "info": {
+    "holiday_intro": "每次访问播放一次，对减少动态效果的访客会跳过。选择此分区即可预览。",
     "video_alt_text": "为使用辅助技术的用户描述视频",
     "video_autoplay": "视频将默认静音",
     "video_external": "使用 YouTube 或 Vimeo URL",

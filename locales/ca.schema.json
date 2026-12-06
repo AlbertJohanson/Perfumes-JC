@@ -158,6 +158,7 @@
     "navigation": "Navegació"
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Regals que es recorden</h1>",
     "join_our_email_list": "<h2>Uneix-te a la nostra llista de correu</h2>",
     "get_exclusive_deals_and_early_access_to_new_products": "<p>Aconsegueix ofertes exclusives i accés anticipat a nous productes.</p>",
     "artistry_in_action": "<p>L'art en acció </p>",
@@ -215,6 +216,7 @@
     "work_quickly_to_ship": "<p>Treballarem ràpidament per enviar la comanda al més aviat possible. Quan s'hagi enviat la comanda, rebràs un correu electrònic amb més informació. Els terminis de lliurament varien en funció de la teva ubicació.</p>"
   },
   "info": {
+    "holiday_intro": "Es reprodueix una vegada per visita i s'omet per als visitants que redueixen el moviment. Selecciona aquesta secció per previsualitzar-la.",
     "actions_display_style": "Les icones s'utilitzen sempre a la versió per a mòbils",
     "applies_on_image_only": "Només s'aplica a les imatges",
     "aspect_ratio_adjusted": "Ajustada en alguns dissenys",
@@ -246,6 +248,8 @@
     "show_physical_stores_help": "Mostra també les ubicacions marcades com a aparador físic que tenen el producte en estoc, encara que no ofereixin recollida."
   },
   "names": {
+    "holiday_intro": "Introducció nadalenca",
+    "holiday_hero": "Principal nadalenc",
     "column": "Columna",
     "product_title": "Nom del producte",
     "custom_liquid": "Liquid personalitzat",
@@ -691,6 +695,10 @@
     "below_media": "Sota els elements multimèdia"
   },
   "settings": {
+    "christmas_tree": "Arbre de Nadal",
+    "show_wreath": "Corona al voltant de la imatge",
+    "show_garland": "Garlanda",
+    "show_snow": "Neu",
     "accordion": "Acordió",
     "account": "Compte",
     "actions_display_style": "Estil del menú",
@@ -1108,6 +1116,8 @@
     "show_physical_stores": "Mostra les botigues físiques"
   },
   "text_defaults": {
+    "holiday_intro_text": "El Pare Noel ha arribat amb regals per a tothom.",
+    "holiday_intro_heading": "Bones festes!",
     "accordion_heading": "Encapçalament de l'acordió",
     "are_purchases_final_sale": "Hi ha alguna compra que sigui de venda final?",
     "be_bold": "Sigues atrevit.",

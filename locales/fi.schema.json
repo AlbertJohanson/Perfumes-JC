@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "holiday_intro": "Juhlakauden intro",
+    "holiday_hero": "Juhlakauden hero",
     "404": "404",
     "colors": "Väripaletti",
     "custom_section": "Mukautettu osio",
@@ -172,6 +174,10 @@
     "disclosures": "Ilmoitukset"
   },
   "settings": {
+    "christmas_tree": "Joulukuusi",
+    "show_wreath": "Seppele kuvan ympärillä",
+    "show_garland": "Köynnös",
+    "show_snow": "Lumisade",
     "alignment": "Tasaus",
     "autoplay": "Automaattinen toisto",
     "background": "Tausta",
@@ -999,6 +1005,7 @@
     "page_text_color_contrast_info": "Osiot, joissa on mukautettu taustaväri, käyttävät tätä tekstin väriä vain, kun värikontrasti on riittävä."
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>Lahjoja, jotka muistetaan</h1>",
     "share_information_about_your": "<p>Jaa tietoja brändistäsi asiakkaillesi. Kuvaile tuotetta, tee ilmoituksia tai toivota asiakkaat tervetulleiksi kauppaasi.</p>",
     "bestseller_h2": "<h2>Myydyimmät</h2>",
     "bestseller_h3": "<h3>Myydyimmät</h3>",
@@ -1056,6 +1063,8 @@
     "featured_collection_h3": "<h3>Esittelyssä oleva kokoelma</h3>"
   },
   "text_defaults": {
+    "holiday_intro_text": "Joulupukki toi lahjoja kaikille.",
+    "holiday_intro_heading": "Hyvää juhlakautta!",
     "button_label": "Osta nyt",
     "collapsible_row": "Kutistettava rivi",
     "heading": "Otsikko",
@@ -1094,6 +1103,7 @@
     "disclosures": "Ilmoitukset"
   },
   "info": {
+    "holiday_intro": "Toistetaan kerran käyntiä kohden, ja se ohitetaan liikettä vähentäville kävijöille. Valitse tämä osio esikatsellaksesi sitä.",
     "carousel_layout_on_mobile": "Mobiilissa käytetään aina karusellia.",
     "video_alt_text": "Kuvaile video avustavan teknologian käyttäjille",
     "video_autoplay": "Videot mykistetään oletusarvoisesti",

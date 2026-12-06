@@ -29,6 +29,7 @@
     "slider_label": "Thanh trượt"
   },
   "accessibility": {
+    "pause_animations": "Tạm dừng hiệu ứng động",
     "play_model": "Phát mô hình 3D",
     "play_video": "Phát video",
     "unit_price": "Đơn giá",

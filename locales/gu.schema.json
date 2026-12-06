@@ -158,6 +158,7 @@
     "navigation": "નેવિગેશન"
   },
   "html_defaults": {
+    "holiday_hero_heading": "<h1>યાદ રહી જાય એવી ભેટો</h1>",
     "join_our_email_list": "<h2>અમારી ઇમેઇલ સૂચિમાં જોડાઓ</h2>",
     "get_exclusive_deals_and_early_access_to_new_products": "<p>વિશિષ્ટ ડીલ અને નવી પ્રોડક્ટનો અર્લી ઍક્સેસ મેળવો.</p>",
     "artistry_in_action": "<p>કાર્યમાં કારીગરી </p>",
@@ -215,6 +216,7 @@
     "work_quickly_to_ship": "<p>અમે શક્ય તેટલી વહેલી તકે તમારો ઑર્ડર શિપ કરવા માટે ઝડપથી કામ કરીશું. એકવાર તમારો ઑર્ડર શિપ થઈ જાય, પછી તમને વધુ માહિતી સાથેનો ઇમેઇલ મળશે. ડિલિવરીનો સમય તમારા લોકેશનના આધારે બદલાય છે.</p>"
   },
   "info": {
+    "holiday_intro": "દરેક મુલાકાતમાં એક વાર ચાલે છે અને ગતિ ઘટાડતા મુલાકાતીઓ માટે છોડી દેવાય છે. પૂર્વાવલોકન માટે આ વિભાગ પસંદ કરો.",
     "actions_display_style": "આઇકનનો હંમેશાં મોબાઇલ પર ઉપયોગ થાય છે",
     "applies_on_image_only": "માત્ર ઇમેજ પર લાગુ પડે છે",
     "aspect_ratio_adjusted": "કેટલાક લેઆઉટમાં ઍડજસ્ટ કરવામાં આવે છે",
@@ -246,6 +248,8 @@
     "show_physical_stores_help": "ફિઝિકલ સ્ટોરફ્રન્ટ તરીકે ચિહ્નિત કરેલા અને પ્રોડક્ટ સ્ટૉકમાં હોય તેવા સ્થાનો પણ સૂચિબદ્ધ કરો, ભલે તેઓ પિકઅપ ઑફર ન કરતા હોય."
   },
   "names": {
+    "holiday_intro": "તહેવારનો પરિચય",
+    "holiday_hero": "તહેવારનું હીરો",
     "column": "કૉલમ",
     "product_title": "પ્રોડક્ટનું શીર્ષક",
     "custom_liquid": "કસ્ટમ Liquid",
@@ -691,6 +695,10 @@
     "below_media": "મીડિયાની નીચે"
   },
   "settings": {
+    "christmas_tree": "ક્રિસમસ ટ્રી",
+    "show_wreath": "છબીની આસપાસ પુષ્પમાળા",
+    "show_garland": "તોરણ",
+    "show_snow": "હિમવર્ષા",
     "accordion": "એકોર્ડિયન",
     "account": "એકાઉન્ટ",
     "actions_display_style": "મેનૂની સ્ટાઇલ",
@@ -1108,6 +1116,8 @@
     "show_physical_stores": "ફિઝિકલ સ્ટોર્સ દર્શાવો"
   },
   "text_defaults": {
+    "holiday_intro_text": "સાન્તા સૌ માટે ભેટો લઈને આવ્યા છે.",
+    "holiday_intro_heading": "તહેવારોની શુભેચ્છા!",
     "accordion_heading": "એકોર્ડિયનનું મથાળું",
     "are_purchases_final_sale": "શું કોઈ ખરીદીઓ ફાઇનલ સેલ છે?",
     "be_bold": "બૉલ્ડ બનો.",
