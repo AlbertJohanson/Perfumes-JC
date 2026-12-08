@@ -29,6 +29,7 @@
     "slider_label": "Cursor"
   },
   "accessibility": {
+    "collection_categories": "Categorii de produse",
     "pause_animations": "Întrerupe animațiile",
     "play_model": "Redă modelul 3D",
     "play_video": "Redă videoclipul",

@@ -29,6 +29,7 @@
     "slider_label": "Ρυθμιστικό"
   },
   "accessibility": {
+    "collection_categories": "Κατηγορίες προϊόντων",
     "pause_animations": "Παύση κινούμενων εικόνων",
     "play_model": "Αναπαραγωγή μοντέλου 3D",
     "play_video": "Αναπαραγωγή βίντεο",

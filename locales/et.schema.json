@@ -248,6 +248,7 @@
     "show_physical_stores_help": "Kuva ka füüsiliseks müügikeskkonnaks märgitud asukohad, kus toode on laos, isegi kui seal ei pakuta järeletulemist."
   },
   "names": {
+    "catalog_categories": "Kategooriariba",
     "holiday_intro": "Pühade sissejuhatus",
     "holiday_hero": "Pühade kuvabänner",
     "column": "Veerg",

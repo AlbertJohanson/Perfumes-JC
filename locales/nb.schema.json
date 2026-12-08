@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "catalog_categories": "Kategorilinje",
     "holiday_intro": "Høytidsintro",
     "holiday_hero": "Høytids-hero",
     "404": "404",

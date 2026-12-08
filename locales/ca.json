@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "collection_categories": "Categories de productes",
     "pause_animations": "Posa en pausa les animacions",
     "account": "Compte",
     "active_filters": "Filtres actius:",

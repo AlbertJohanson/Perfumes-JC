@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "collection_categories": "პროდუქტის კატეგორიები",
     "pause_animations": "ანიმაციების დაპაუზება",
     "account": "ანგარიში",
     "active_filters": "აქტიური ფილტრები:",

@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "collection_categories": "Produktu kategorijas",
     "pause_animations": "Pauzēt animācijas",
     "account": "Konts",
     "active_filters": "Aktīvie filtri:",

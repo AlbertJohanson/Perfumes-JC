@@ -1,0 +1,40 @@
+{%- doc -%}
+  Style owner for the store's product card design, shared by every product card (home
+  product lists, collection and search grids, recommendations). It gives the card a light
+  surface, a warm hairline border, rounded corners that clip the media, a tinted media
+  well, and a soft elevation on hover. Card composition (vendor, title, price, add to cart)
+  stays in each card's blocks; change the look here so every card follows. Renders no
+  markup.
+
+  @example
+  {% render 'product-card-brand-styles' %}
+{%- enddoc -%}
+
+{% stylesheet %}
+  .product-card {
+    --product-card-surface: #ffffff;
+    --product-card-border: rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    --product-card-radius: 14px;
+  }
+
+  .product-card .product-card__content {
+    overflow: clip;
+    background-color: var(--product-card-surface);
+    border: 1px solid var(--product-card-border);
+    border-radius: var(--product-card-radius);
+  }
+
+  .product-card .card-gallery {
+    background-color: rgb(var(--color-foreground-rgb) / var(--opacity-5));
+  }
+
+  @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .product-card .product-card__content {
+      transition: box-shadow var(--animation-speed-slow) var(--animation-timing-hover);
+    }
+
+    .product-card:hover .product-card__content {
+      box-shadow: 0 18px 50px rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    }
+  }
+{% endstylesheet %}

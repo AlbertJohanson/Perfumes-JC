@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "collection_categories": "தயாரிப்பு வகைகள்",
     "pause_animations": "அனிமேஷன்களை இடைநிறுத்து",
     "account": "கணக்கு",
     "active_filters": "செயலில் உள்ள வடிப்பான்கள்:",

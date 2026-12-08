@@ -29,6 +29,7 @@
     "slider_label": "Jazdec"
   },
   "accessibility": {
+    "collection_categories": "Kategórie produktov",
     "pause_animations": "Pozastaviť animácie",
     "play_model": "Prehrať 3D model",
     "play_video": "Prehrať video",

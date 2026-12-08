@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "catalog_categories": "카테고리 바",
     "holiday_intro": "홀리데이 인트로",
     "holiday_hero": "홀리데이 히어로",
     "404": "404",

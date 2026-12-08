@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "catalog_categories": "分类栏",
     "holiday_intro": "节日开场动画",
     "holiday_hero": "节日主推",
     "404": "404",

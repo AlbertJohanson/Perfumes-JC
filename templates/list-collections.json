@@ -11,61 +11,112 @@
     "collection_list_Wfgh3m": {
       "type": "main-collection-list",
       "blocks": {
-        "group_4FtiAg": {
+        "collections_head": {
           "type": "group",
-          "name": "t:names.header",
+          "name": "Encabezado",
           "settings": {
             "content_direction": "column",
             "vertical_on_mobile": true,
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "center",
             "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 12,
-            "width": "fit-content",
+            "width": "fill",
             "custom_width": 100,
-            "width_mobile": "fit-content",
+            "width_mobile": "fill",
             "custom_width_mobile": 100,
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
             "toggle_overlay": false,
             "overlay_color": "#00000026",
             "overlay_style": "solid",
             "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
             "open_in_new_tab": false,
+            "placeholder": "",
             "padding-block-start": 0,
-            "padding-block-end": 48,
+            "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
           "blocks": {
-            "text_fRMQMR": {
-              "type": "text",
-              "name": "t:names.text",
+            "categories_eyebrow": {
+              "type": "eyebrow",
               "settings": {
-                "text": "<h1>Collections</h1>",
+                "text": "Explora",
+                "color": "#c99a3d",
+                "show_divider": true
+              },
+              "blocks": {}
+            },
+            "categories_title": {
+              "type": "text",
+              "settings": {
+                "text": "<h1>Nuestras colecciones</h1>",
                 "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
+                "max_width": "none",
+                "alignment": "center",
                 "type_preset": "h2",
                 "font": "var(--font-body--family)",
+                "font_size": "1rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
                 "padding-block-start": 0,
-                "padding-block-end": 16,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "categories_rule": {
+              "type": "_divider",
+              "settings": {
+                "thickness": 2,
+                "corner_radius": "square",
+                "divider_color": "#c99a3d",
+                "width_percent": 18,
+                "padding-block-start": 0,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
+            "categories_subtitle": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Perfumes árabes y perfumes de diseñador 100% originales, para él, para ella y unisex.</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#736a5f",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
@@ -73,7 +124,10 @@
             }
           },
           "block_order": [
-            "text_fRMQMR"
+            "categories_eyebrow",
+            "categories_title",
+            "categories_rule",
+            "categories_subtitle"
           ]
         },
         "static-collection-card": {
@@ -81,24 +135,24 @@
           "name": "t:names.collection_card",
           "static": true,
           "settings": {
-            "placement": "below_image",
+            "placement": "on_image",
             "horizontal_alignment": "flex-start",
-            "vertical_alignment": "flex-start",
-            "collection_card_gap": 8,
+            "vertical_alignment": "flex-end",
+            "collection_card_gap": 6,
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
-            "border_radius": 0
+            "border_radius": 18
           },
           "blocks": {
             "collection_title_7YgBPU": {
               "type": "collection-title",
               "name": "t:names.collection_title",
               "settings": {
-                "width": "fit-content",
+                "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "rte",
+                "type_preset": "h4",
                 "font": "var(--font-body--family)",
                 "font_size": "1rem",
                 "line_height": "normal",
@@ -111,7 +165,8 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "text_color": "#ffffff"
               },
               "blocks": {}
             },
@@ -120,44 +175,64 @@
               "name": "t:names.collection_card_image",
               "static": true,
               "settings": {
-                "image_ratio": "adapt",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
+                "image_ratio": "landscape",
+                "toggle_overlay": true,
+                "overlay_color": "#000000d6",
+                "overlay_style": "gradient",
                 "gradient_direction": "to top",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
-                "border_radius": 0
+                "border_radius": 18
               },
               "blocks": {}
+            },
+            "collection_card_cta": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Ver colección →</p>",
+                "width": "fit-content",
+                "type_preset": "custom",
+                "font": "var(--font-subheading--family)",
+                "font_size": "0.875rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "uppercase",
+                "wrap": "pretty",
+                "text_color": "#f2ca72"
+              }
             }
           },
           "block_order": [
-            "collection_title_7YgBPU"
+            "collection_title_7YgBPU",
+            "collection_card_cta"
           ]
         }
       },
       "block_order": [
-        "group_4FtiAg"
+        "collections_head"
       ],
       "name": "t:names.collection_list",
       "settings": {
+        "collection_list": [
+          "perfumes-arabes",
+          "perfumes-de-disenador"
+        ],
         "layout_type": "grid",
         "carousel_on_mobile": false,
-        "columns": 3,
-        "mobile_columns": "2",
-        "columns_gap": 12,
+        "columns": 2,
+        "mobile_columns": "1",
+        "columns_gap": 18,
         "bento_gap": 8,
-        "rows_gap": 24,
+        "rows_gap": 18,
         "max_collections": 4,
         "icons_style": "arrow",
         "icons_shape": "none",
         "section_width": "page-width",
-        "gap": 12,
+        "gap": 34,
         "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding-block-start": 64,
+        "padding-block-end": 72
       }
     }
   },

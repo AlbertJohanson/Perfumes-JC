@@ -29,6 +29,7 @@
     "slider_label": "슬라이더"
   },
   "accessibility": {
+    "collection_categories": "제품 카테고리",
     "pause_animations": "애니메이션 일시 정지",
     "play_model": "3D 모델 재생",
     "play_video": "동영상 재생",

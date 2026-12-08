@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "catalog_categories": "Kategorieleiste",
     "holiday_intro": "Festliches Intro",
     "holiday_hero": "Festlicher Hero",
     "404": "404",

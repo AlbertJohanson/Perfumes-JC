@@ -256,6 +256,7 @@
     "show_physical_stores_help": "Also list locations marked as a physical storefront that have the product in stock, even when they don't offer pickup."
   },
   "names": {
+    "catalog_categories": "Category bar",
     "holiday_intro": "Holiday intro",
     "holiday_hero": "Holiday hero",
     "column": "Column",

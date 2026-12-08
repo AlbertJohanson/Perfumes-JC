@@ -29,6 +29,7 @@
     "slider_label": "Cursore"
   },
   "accessibility": {
+    "collection_categories": "Categorie di prodotti",
     "pause_animations": "Metti in pausa le animazioni",
     "play_model": "Riproduci modello 3D",
     "play_video": "Riproduci video",

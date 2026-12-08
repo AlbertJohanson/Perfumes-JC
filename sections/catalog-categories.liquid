@@ -1,0 +1,229 @@
+{% comment %}
+  Section contract.
+  Category navigation for collection pages, built from a menu: one row with "View all"
+  and each top-level collection link, and, inside a category or one of its children, a
+  second row with that category's sub-collections. Links keep the shopper's sort order and
+  mark the current category with aria-current.
+  @example
+  <!-- Add "Category bar" to the collection template above the product grid and pick the main menu -->
+{% endcomment %}
+
+{%- liquid
+  assign menu = section.settings.menu
+  assign sort_query = ''
+  if collection.sort_by != blank and collection.sort_by != collection.default_sort_by
+    assign sort_query = '?sort_by=' | append: collection.sort_by
+  endif
+
+  assign all_url = routes.all_products_collection_url
+  assign on_all = false
+  if collection.handle == 'all'
+    assign on_all = true
+  endif
+
+  # The category whose page, or one of whose sub-collections, is being viewed.
+  assign active_category = nil
+  for link in menu.links
+    if link.type == 'collection_link'
+      if link.active or link.child_active
+        assign active_category = link
+      endif
+    endif
+  endfor
+-%}
+
+{%- if menu != blank -%}
+  <nav
+    class="section section--page-width catalog-categories spacing-style"
+    style="{% render 'spacing-style', settings: section.settings %}"
+    aria-label="{{ 'accessibility.collection_categories' | t }}"
+  >
+    <ul
+      class="catalog-categories__list list-unstyled"
+      role="list"
+    >
+      <li>
+        <a
+          class="catalog-categories__pill"
+          href="{{ all_url }}{{ sort_query }}"
+          {% if on_all %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{- 'actions.view_all' | t -}}
+        </a>
+      </li>
+      {%- for link in menu.links -%}
+        {%- if link.type == 'collection_link' -%}
+          <li>
+            <a
+              class="catalog-categories__pill"
+              href="{{ link.url }}{{ sort_query }}"
+              {% if link.active %}
+                aria-current="page"
+              {% elsif link.child_active %}
+                aria-current="true"
+              {% endif %}
+            >
+              {{- link.title | escape -}}
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+
+    {%- if active_category != nil and active_category.links.size > 0 -%}
+      <ul
+        class="catalog-categories__list catalog-categories__list--sub list-unstyled"
+        role="list"
+      >
+        <li>
+          <a
+            class="catalog-categories__pill catalog-categories__pill--sub"
+            href="{{ active_category.url }}{{ sort_query }}"
+            {% if active_category.active %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{- 'actions.view_all' | t -}}
+          </a>
+        </li>
+        {%- for child in active_category.links -%}
+          <li>
+            <a
+              class="catalog-categories__pill catalog-categories__pill--sub"
+              href="{{ child.url }}{{ sort_query }}"
+              {% if child.active %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{- child.title | escape -}}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </nav>
+{%- endif -%}
+
+{% stylesheet %}
+  .catalog-categories {
+    row-gap: var(--gap-sm);
+  }
+
+  /* One scrollable row on small screens, wrapping rows from tablet up. */
+  .catalog-categories__list {
+    display: flex;
+    gap: var(--gap-xs);
+    margin: 0;
+    padding: 0 0 var(--padding-2xs);
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+
+    @media screen and (min-width: 750px) {
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
+  }
+
+  .catalog-categories__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .catalog-categories__list > li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  .catalog-categories__pill {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--minimum-touch-target);
+    padding-inline: var(--padding-lg);
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-20));
+    border-radius: 999px;
+    color: var(--color-foreground);
+    font-family: var(--font-subheading--family);
+    font-size: var(--font-size--sm);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      border-color var(--animation-speed) var(--animation-easing),
+      background-color var(--animation-speed) var(--animation-easing);
+  }
+
+  .catalog-categories__pill:hover {
+    border-color: var(--color-brand-accent, currentcolor);
+  }
+
+  .catalog-categories__pill[aria-current='page'] {
+    border-color: var(--color-foreground);
+    background-color: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  .catalog-categories__pill[aria-current='true'] {
+    border-color: var(--color-brand-accent, currentcolor);
+  }
+
+  .catalog-categories__pill--sub {
+    min-block-size: calc(var(--minimum-touch-target) - 4px);
+    padding-inline: var(--padding-md);
+    font-size: var(--font-size--xs);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .catalog-categories__pill {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.catalog_categories",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:settings.menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.catalog_categories",
+      "category": "t:categories.collection"
+    }
+  ]
+}
+{% endschema %}

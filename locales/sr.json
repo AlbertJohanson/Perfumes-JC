@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "collection_categories": "Kategorije proizvoda",
     "pause_animations": "Pauziraj animacije",
     "account": "Nalog",
     "active_filters": "Aktivni filteri:",

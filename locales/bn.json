@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "collection_categories": "পণ্যের ক্যাটাগরি",
     "pause_animations": "অ্যানিমেশন বিরতি দিন",
     "account": "অ্যাকাউন্ট",
     "active_filters": "সক্রিয় ফিল্টার:",

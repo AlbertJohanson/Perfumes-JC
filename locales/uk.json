@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "collection_categories": "Категорії товарів",
     "pause_animations": "Призупинити анімацію",
     "account": "Обліковий запис",
     "active_filters": "Активні фільтри:",

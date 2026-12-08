@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "collection_categories": "مصنوعات کے زمرے",
     "pause_animations": "اینیمیشنز روکیں",
     "account": "اکاؤنٹ",
     "active_filters": "فعال فلٹر:",

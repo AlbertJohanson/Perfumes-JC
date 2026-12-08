@@ -29,6 +29,7 @@
     "slider_label": "Bild"
   },
   "accessibility": {
+    "collection_categories": "Produktkategorier",
     "pause_animations": "Pausa animationer",
     "play_model": "Spela 3D-modell",
     "play_video": "Spela video",

@@ -29,6 +29,7 @@
     "slider_label": "Csúszka"
   },
   "accessibility": {
+    "collection_categories": "Termékkategóriák",
     "pause_animations": "Animációk szüneteltetése",
     "play_model": "3D-modell lejátszása",
     "play_video": "Videó lejátszása",

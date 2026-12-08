@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "collection_categories": "فئات المنتجات",
     "pause_animations": "إيقاف الرسوم المتحركة مؤقتًا",
     "account": "الحساب",
     "active_filters": "عوامل التصفية النشطة:",

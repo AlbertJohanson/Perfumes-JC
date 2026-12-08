@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "catalog_categories": "Kategorifält",
     "holiday_intro": "Högtidsintro",
     "holiday_hero": "Högtidshuvudbild",
     "404": "404",

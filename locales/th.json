@@ -29,6 +29,7 @@
     "slider_label": "แถบเลื่อน"
   },
   "accessibility": {
+    "collection_categories": "หมวดหมู่สินค้า",
     "pause_animations": "หยุดภาพเคลื่อนไหวชั่วคราว",
     "play_model": "เล่นโมเดล 3 มิติ",
     "play_video": "เล่นวิดีโอ",

@@ -29,6 +29,7 @@
     "slider_label": "Drsnik"
   },
   "accessibility": {
+    "collection_categories": "Kategorije izdelkov",
     "pause_animations": "Zaustavi animacije",
     "play_model": "Predvajaj 3D-model",
     "play_video": "Predvajaj videoposnetek",

@@ -248,6 +248,7 @@
     "show_physical_stores_help": "Zerrendatu produktua izakinetan duten eta erakusleiho fisiko gisa markatutako kokapenak ere, bilketa eskaintzen ez badute ere."
   },
   "names": {
+    "catalog_categories": "Kategoria-barra",
     "holiday_intro": "Gabonetako sarrera",
     "holiday_hero": "Gabonetako irudi nagusia",
     "column": "Zutabea",

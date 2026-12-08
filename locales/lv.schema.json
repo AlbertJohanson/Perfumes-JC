@@ -248,6 +248,7 @@
     "show_physical_stores_help": "Rādīt arī tās atrašanās vietas, kas atzīmētas kā fizisks veikals un kurās produkts ir krājumā, pat ja tajās netiek piedāvāta saņemšana."
   },
   "names": {
+    "catalog_categories": "Kategoriju josla",
     "holiday_intro": "Svētku ievads",
     "holiday_hero": "Svētku lielais reklāmkarogs",
     "column": "Sleja",

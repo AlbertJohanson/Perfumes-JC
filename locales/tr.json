@@ -29,6 +29,7 @@
     "slider_label": "Kaydırıcı"
   },
   "accessibility": {
+    "collection_categories": "Ürün kategorileri",
     "pause_animations": "Animasyonları duraklat",
     "play_model": "3B modeli oynat",
     "play_video": "Videoyu oynat",

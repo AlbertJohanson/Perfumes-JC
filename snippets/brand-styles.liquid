@@ -96,24 +96,8 @@
     text-decoration-color: var(--color-brand-accent);
   }
 
-  /* Product cards: tinted media well and soft elevation on hover. */
-  .product-card .card-gallery {
-    background-color: rgb(var(--color-foreground-rgb) / var(--opacity-5));
-  }
-
-  .product-card__content {
-    transition: box-shadow var(--hover-transition-duration) var(--hover-transition-timing);
-  }
-
-  @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .product-card:hover .product-card__content {
-      box-shadow: 0 18px 50px rgb(var(--palette-darkest-rgb) / var(--opacity-15));
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .menu-list__link-title,
-    .product-card__content {
+    .menu-list__link-title {
       transition: none;
     }
   }

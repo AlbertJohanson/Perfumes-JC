@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "catalog_categories": "Kategoriapalkki",
     "holiday_intro": "Juhlakauden intro",
     "holiday_hero": "Juhlakauden hero",
     "404": "404",
